@@ -1,3 +1,4 @@
+import OpenAI from "openai";
 import { z } from "zod";
 import { MAX_QUESTION_LENGTH } from "@/domain/assistant";
 import { LOCALES } from "@/domain/localized";
@@ -45,7 +46,24 @@ export async function POST(request: Request) {
     return Response.json({ answer });
   } catch (error) {
     if (error instanceof NotFoundError) return Response.json({ error: "NOT_FOUND" }, { status: 404 });
-    console.error(error);
+    console.error(`[assistant] ${describeFailure(error)}`, error);
     return Response.json({ error: "ASSISTANT_FAILED" }, { status: 502 });
   }
+}
+
+/**
+ * One line for the server logs that says what to fix: a wrong key or model, no credit
+ * left, an answer cut short… The guest only sees that the assistant is unavailable.
+ */
+function describeFailure(error: unknown): string {
+  if (error instanceof OpenAI.APIError) {
+    const hints: Record<number, string> = {
+      401: "invalid OPENAI_API_KEY",
+      403: "this key cannot use the model or the project",
+      404: "unknown OPENAI_MODEL",
+      429: "rate limit or no credit left on the OpenAI account",
+    };
+    return `OpenAI ${error.status ?? "?"} ${error.code ?? ""}: ${hints[error.status ?? 0] ?? error.message}`;
+  }
+  return error instanceof Error ? error.message : String(error);
 }

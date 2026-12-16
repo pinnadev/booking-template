@@ -11,6 +11,21 @@ export class AssistantNotConfiguredError extends DomainError<"ASSISTANT_NOT_CONF
   }
 }
 
+/** The model answered, but not with a usable answer (cut short, refused, malformed). */
+export class AssistantFailedError extends DomainError<"ASSISTANT_FAILED"> {
+  constructor(reason: string) {
+    super("ASSISTANT_FAILED", `OpenAI gave no usable answer: ${reason}`);
+  }
+}
+
+/**
+ * Reasoning models (gpt-5…, o1, o3, o4…) think before answering, and that thinking
+ * counts in `max_output_tokens`: with a tight budget they spend it all and return no text.
+ */
+export function isReasoningModel(model: string): boolean {
+  return /^(gpt-5|o\d)/.test(model);
+}
+
 let client: OpenAI | undefined;
 
 export function isAssistantConfigured(): boolean {
@@ -42,12 +57,15 @@ export async function generateAnswer(params: {
   messages: ChatMessage[];
 }): Promise<GeneratedAnswer> {
   const { client, model } = openai();
+  const reasoning = isReasoningModel(model);
   const response = await client.responses.create({
     model,
     instructions: params.instructions,
     input: params.messages.map((message) => ({ role: message.role, content: message.content })),
-    // Two or three sentences: a long output means the model went off its instructions.
-    max_output_tokens: 600,
+    // The answer is two or three sentences; a reasoning model also needs room to think,
+    // kept short (the guidebook is the only source, there is little to work out).
+    max_output_tokens: reasoning ? 4000 : 800,
+    ...(reasoning && { reasoning: { effort: "low" as const } }),
     text: {
       format: {
         type: "json_schema",
@@ -65,5 +83,19 @@ export async function generateAnswer(params: {
       },
     },
   });
-  return answerSchema.parse(JSON.parse(response.output_text));
+  if (response.status === "incomplete") {
+    throw new AssistantFailedError(`cut short (${response.incomplete_details?.reason ?? "unknown"})`);
+  }
+  if (!response.output_text) throw new AssistantFailedError("empty output (refusal or no text)");
+  const parsed = answerSchema.safeParse(safeJson(response.output_text));
+  if (!parsed.success) throw new AssistantFailedError("output does not match the answer schema");
+  return parsed.data;
+}
+
+function safeJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
 }
