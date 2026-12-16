@@ -1,0 +1,7 @@
+.next
+node_modules
+data
+drizzle
+src/graphql/generated
+schema.graphql
+package-lock.json

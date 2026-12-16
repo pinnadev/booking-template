@@ -1,0 +1,356 @@
+"""
+Door code and wifi. Only returned inside the access window (business rule 1).
+"""
+type AccessDetails {
+  doorCode: String!
+  wifiNetwork: String!
+  wifiPassword: String!
+}
+
+type AdminProperty {
+  guidebook: JSON!
+  id: ID!
+  name: String!
+  slug: String!
+}
+
+type AdminReservation {
+  arrivalAt: DateTime!
+  checkedInAt: DateTime
+  checkedOutAt: DateTime
+  departureAt: DateTime!
+  guestCount: Int
+  guestEmail: String
+
+  """Link to send to the guest before the stay."""
+  guestLink: String!
+  guestName: String!
+  id: ID!
+  locale: Locale!
+  propertyName: String
+  reference: String!
+  status: ReservationStatus!
+}
+
+type AdminUser {
+  email: String!
+  id: ID!
+  name: String!
+}
+
+input AdminUserInput {
+  email: String!
+  name: String!
+  password: String!
+}
+
+type CheckoutPayload {
+  checkoutUrl: String!
+  orderId: ID!
+}
+
+"""ISO 8601 instant, always UTC on the wire. Display it in Europe/Paris."""
+scalar DateTime
+
+type Extra {
+  """
+  Next booking deadline during the stay. Null when the extra can no longer be booked.
+  """
+  bookableUntil: DateTime
+  description: LocalizedText!
+  id: ID!
+  imageUrl: String
+  includes: [ExtraKind!]!
+  kind: ExtraKind!
+  name: LocalizedText!
+  pricing: JSON!
+  slug: String!
+}
+
+input ExtraInput {
+  active: Boolean!
+
+  """See `deadlineSchema` in src/domain/extras.ts."""
+  deadline: JSON!
+  description: LocalizedInput!
+
+  """From POST /api/admin/images, or an https URL."""
+  imageUrl: String
+
+  """Bundles only."""
+  includes: [ExtraKind!]
+  kind: ExtraKind!
+  name: LocalizedInput!
+  position: Int!
+
+  """See `pricingSchema` in src/domain/extras.ts."""
+  pricing: JSON!
+  providerId: ID
+  slug: String!
+}
+
+enum ExtraKind {
+  bikeRental
+  breakfast
+  bundle
+  dinner
+  earlyCheckIn
+  lateCheckOut
+  transfer
+}
+
+type GuestProperty {
+  address: String!
+  checkInTime: String!
+  checkOutTime: String!
+  guidebook: JSON!
+  name: String!
+}
+
+type GuestReservation {
+  arrivalAt: DateTime!
+  checkedInAt: DateTime
+  checkedOutAt: DateTime
+  departureAt: DateTime!
+  guestCount: Int
+  guestName: String!
+  locale: Locale!
+  reference: String!
+}
+
+type GuestView {
+  access: AccessDetails
+
+  """Paris day (yyyy-MM-dd) the access details become visible."""
+  accessVisibleFrom: String!
+  extras: [Extra!]!
+  phase: StayPhase!
+  property: GuestProperty!
+  reservation: GuestReservation!
+}
+
+"""
+Validated JSON document (guidebook content, pricing). Its shape is defined by the zod schemas in src/domain.
+"""
+scalar JSON
+
+enum Locale {
+  en
+  fr
+}
+
+input LocalizedInput {
+  en: String!
+  fr: String!
+}
+
+type LocalizedText {
+  en: String!
+  fr: String!
+}
+
+type Mutation {
+  """
+  Records that a paid order will not be delivered. Refund it in the Stripe dashboard.
+  """
+  cancelOrder(orderId: ID!): Order!
+
+  """Fails with WRONG_PASSWORD when the current password does not match."""
+  changeMyPassword(currentPassword: String!, newPassword: String!): Boolean!
+  confirmCheckIn(token: String!): GuestReservation!
+  confirmCheckOut(token: String!): GuestReservation!
+
+  """
+  Gives a colleague access to the back-office. Fails with DUPLICATE_EMAIL if the account exists.
+  """
+  createAdminUser(input: AdminUserInput!): AdminUser!
+  createExtra(input: ExtraInput!, propertyId: ID!): Extra!
+
+  """Creates a property with an empty guidebook."""
+  createProperty(input: PropertyInput!): AdminProperty!
+  createProvider(input: ProviderInput!): Provider!
+
+  """
+  Creates a reservation and its guest link. Fails with DUPLICATE_REFERENCE if the reference is taken.
+  """
+  createReservation(input: ReservationInput!): AdminReservation!
+  deleteAdminUser(id: ID!): Boolean!
+
+  """The extras of this provider stay, with no provider assigned."""
+  deleteProvider(id: ID!): Boolean!
+  markOrderDelivered(orderId: ID!): Order!
+  regenerateGuestLink(reservationId: ID!): AdminReservation!
+  setExtraActive(active: Boolean!, id: ID!): Extra!
+
+  """Cancelling closes the guest link at once; confirming again reopens it."""
+  setReservationStatus(id: ID!, status: ReservationStatus!): AdminReservation!
+
+  """
+  Creates an order waiting for payment and returns the Stripe Checkout URL.
+  """
+  startCheckout(lines: [OrderLineInput!]!, locale: Locale!, token: String!): CheckoutPayload!
+
+  """New prices apply to new orders only."""
+  updateExtra(id: ID!, input: ExtraInput!): Extra!
+
+  """
+  Replaces the guidebook content, validated by `guidebookSchema`. Returns the saved document.
+  """
+  updateGuidebook(guidebook: JSON!, propertyId: ID!): JSON!
+  updateProperty(id: ID!, input: PropertyInput!): AdminProperty!
+  updateProvider(id: ID!, input: ProviderInput!): Provider!
+
+  """
+  Changes the guest, the dates or the property. The guest link does not change.
+  """
+  updateReservation(id: ID!, input: ReservationInput!): AdminReservation!
+}
+
+type Order {
+  deliveredAt: DateTime
+  guestName: String
+  id: ID!
+  lines: [OrderLine!]!
+  number: Int!
+  paidAt: DateTime
+  reservationReference: String
+  status: OrderStatus!
+  totalCents: Int!
+}
+
+input OrderItemInput {
+  optionId: String!
+  quantity: Int!
+}
+
+type OrderLine {
+  details: JSON!
+  extra: Extra!
+  id: ID!
+  serviceDay: String!
+  totalCents: Int!
+}
+
+"""One configured extra. Prices are computed on the server."""
+input OrderLineInput {
+  days: Int
+  extraId: ID!
+  items: [OrderItemInput!]
+  optionId: String
+  quantity: Int
+  roundTrip: Boolean
+  serviceDay: String
+  serviceTime: String
+}
+
+enum OrderStatus {
+  cancelled
+  delivered
+  paid
+  pendingPayment
+}
+
+enum OrderStatusFilter {
+  cancelled
+  delivered
+  paid
+}
+
+input PropertyInput {
+  address: String!
+
+  """HH:mm, Paris"""
+  checkInTime: String!
+
+  """HH:mm, Paris"""
+  checkOutTime: String!
+  doorCode: String!
+  name: String!
+  slug: String!
+  wifiNetwork: String!
+  wifiPassword: String!
+}
+
+type Provider {
+  email: String
+  id: ID!
+  name: String!
+  phone: String
+  role: ProviderRole!
+}
+
+input ProviderInput {
+  email: String
+  name: String!
+  phone: String
+  role: ProviderRole!
+}
+
+enum ProviderRole {
+  bakery
+  bikes
+  catering
+  cleaning
+  transport
+}
+
+type Query {
+  guestOrders(token: String!): [Order!]!
+
+  """
+  The guidebook of one reservation, filtered by the business rules. The token comes from the guest link.
+  """
+  guestView(token: String!): GuestView!
+  orders(status: OrderStatusFilter! = paid): [Order!]!
+  reservations(filter: ReservationFilter! = upcoming): [AdminReservation!]!
+  salesStats: SalesStats!
+}
+
+enum ReservationFilter {
+  cancelled
+  past
+  upcoming
+}
+
+input ReservationInput {
+  """yyyy-MM-dd, Paris"""
+  arrivalDay: String!
+
+  """yyyy-MM-dd, Paris"""
+  departureDay: String!
+  guestCount: Int
+  guestEmail: String
+  guestName: String!
+  locale: Locale!
+  propertyId: ID!
+  reference: String!
+}
+
+enum ReservationStatus {
+  cancelled
+  confirmed
+}
+
+type SalesStats {
+  orderCount: Int!
+  revenueCents: Int!
+  topExtras: [TopExtra!]!
+}
+
+enum StayPhase {
+  arrivalDay
+  checkedIn
+  dayBeforeArrival
+  dayBeforeDeparture
+  departureDay
+  duringStay
+  ended
+  upcoming
+}
+
+type TopExtra {
+  extraId: ID!
+  name: LocalizedText!
+  revenueCents: Int!
+  sold: Int!
+}

@@ -1,0 +1,796 @@
+{
+  "app": {
+    "name": "Guest Adam"
+  },
+  "common": {
+    "copy": "Copier",
+    "copied": "Copié",
+    "language": "Langue",
+    "copyFailed": "Copie impossible",
+    "cancel": "Annuler",
+    "errors": {
+      "UNKNOWN": "Une erreur est survenue. Réessayez dans un instant.",
+      "NETWORK_ERROR": "Connexion impossible. Vérifiez votre réseau et réessayez.",
+      "NOT_FOUND": "Cet élément n’existe plus. Rechargez la page.",
+      "INVALID_INPUT": "Certains champs sont incomplets ou invalides : ils sont signalés en rouge.",
+      "UNAUTHENTICATED": "Votre session a expiré. Reconnectez-vous.",
+      "DUPLICATE_REFERENCE": "Cette référence est déjà utilisée par une autre réservation.",
+      "DUPLICATE_SLUG": "Cet identifiant est déjà utilisé. Choisissez-en un autre.",
+      "DUPLICATE_EMAIL": "Un compte existe déjà avec cet e-mail.",
+      "WRONG_PASSWORD": "Le mot de passe actuel est incorrect.",
+      "CANNOT_DELETE_SELF": "Vous ne pouvez pas supprimer votre propre compte.",
+      "LAST_ADMIN": "Il faut garder au moins un compte.",
+      "INVALID_ORDER": "Cette commande a déjà changé de statut. Rechargez la page."
+    },
+    "list": {
+      "moveUp": "Monter {item}",
+      "moveDown": "Descendre {item}",
+      "remove": "Supprimer {item}"
+    },
+    "stepper": {
+      "decrease": "Retirer un : {label}",
+      "increase": "Ajouter un : {label}"
+    },
+    "skipToContent": "Aller au contenu",
+    "languageNames": {
+      "fr": "Français",
+      "en": "English"
+    }
+  },
+  "guest": {
+    "notFound": {
+      "title": "Ce lien ne fonctionne pas",
+      "body": "Il a peut-être été remplacé. Utilisez le dernier lien reçu de Guest Adam ou contactez la conciergerie."
+    },
+    "nav": {
+      "label": "Navigation du livret",
+      "home": "Accueil",
+      "arrival": "Arrivée",
+      "accommodation": "Logement",
+      "rules": "Règles & départ",
+      "neighborhood": "Quartier",
+      "extras": "Extras",
+      "contacts": "Contacts",
+      "more": "Plus",
+      "orders": "Mes commandes",
+      "language": "Langue du livret",
+      "next": "Chapitre suivant",
+      "hints": {
+        "arrival": "Accès, code, parking",
+        "accommodation": "Wifi, équipements",
+        "rules": "Calme, check-out",
+        "neighborhood": "Nos adresses",
+        "extras": "Services à réserver",
+        "contacts": "Qui appeler"
+      }
+    },
+    "stay": {
+      "arrival": "Arrivée",
+      "departure": "Départ",
+      "from": "à partir de {time}",
+      "before": "avant {time}",
+      "guests": "{count, plural, one {# voyageur} other {# voyageurs}}",
+      "reference": "Réf. {reference}"
+    },
+    "access": {
+      "wifi": "Wifi",
+      "network": "Réseau",
+      "password": "Mot de passe"
+    },
+    "home": {
+      "prepareArrival": "Préparer mon arrivée",
+      "prepareArrivalBody": "Code de la porte, itinéraire, parking",
+      "bookBeforeArrival": "À réserver avant d’arriver",
+      "upcoming": {
+        "title": "Bonjour {name}, votre séjour approche",
+        "body": "Le code de la porte et le wifi s’afficheront ici le {day}."
+      },
+      "dayBeforeArrival": {
+        "title": "Bonjour {name}, on vous attend demain",
+        "body": "Votre code d’accès et le wifi sont maintenant disponibles."
+      },
+      "arrivalDay": {
+        "eyebrow": "Aujourd’hui, logement prêt à {time}",
+        "title": "Bienvenue à Bordeaux",
+        "body": "Suivez le guide jusqu’à la porte, tout se fait en autonomie.",
+        "guideTitle": "Trouver le logement",
+        "stepOf": "Étape {current} sur {total}",
+        "doorCode": "le code de la porte",
+        "next": "C’est fait, étape suivante",
+        "gotKeys": "J’ai mes clés",
+        "previous": "Étape précédente",
+        "needHelp": "J’ai besoin d’aide",
+        "askQuestion": "Poser une question",
+        "callConcierge": "Contacter la conciergerie",
+        "error": "Impossible d’enregistrer votre arrivée. Réessayez dans un instant.",
+        "stepAnnounce": "Étape {current} sur {total} :"
+      },
+      "checkedIn": {
+        "eyebrow": "Check-in terminé",
+        "title": "Installez-vous, {name}",
+        "body": "L’essentiel pour vos premières minutes dans le logement.",
+        "firstMinutes": "En arrivant"
+      },
+      "duringStay": {
+        "title": "Bonne journée aux Chartrons",
+        "prepare": "Préparez la suite",
+        "neighborhood": "Nos adresses",
+        "neighborhoodBody": "À manger, à boire, à voir, à pied"
+      },
+      "dayBeforeDeparture": {
+        "eyebrow": "Demain, départ avant {time}",
+        "title": "Préparez votre départ en douceur",
+        "body": "Quelques gestes ce soir, et demain il ne restera qu’à fermer la porte.",
+        "moreTime": "Besoin de plus de temps ?"
+      },
+      "departureDay": {
+        "eyebrow": "Aujourd’hui, départ avant {time}",
+        "title": "Dernières vérifications",
+        "body": "Cochez au fur et à mesure, puis confirmez votre départ."
+      },
+      "ended": {
+        "eyebrow": "Séjour terminé",
+        "title": "Merci pour votre séjour, {name}",
+        "body": "Nous espérons que les Chartrons vous ont plu. À bientôt chez Guest Adam.",
+        "orderNumber": "Commande n° {number}",
+        "forgotSomething": "Un objet oublié ? Nous contacter",
+        "accessClosed": "Le code de la porte et le wifi ne sont plus affichés depuis votre départ.",
+        "summary": "Votre séjour",
+        "nights": "{count, plural, one {# nuit à Bordeaux} other {# nuits à Bordeaux}}"
+      },
+      "photos": "Photos du logement",
+      "photoCount": "{count} photos",
+      "morePhotos": "+{count} photos",
+      "contents": "Tout le livret"
+    },
+    "arrival": {
+      "title": "Arrivée",
+      "address": "Adresse",
+      "openDirections": "Ouvrir l’itinéraire",
+      "doorCode": "Code de la porte",
+      "codeLocked": "Visible à partir du {day}, la veille de votre arrivée.",
+      "codeClosed": "Le code de la porte n’est plus affiché depuis votre départ.",
+      "findIt": "Trouver le logement",
+      "gettingHere": "Venir jusqu’ici",
+      "parking": "Se garer"
+    },
+    "accommodation": {
+      "title": "Logement",
+      "wifiLocked": "Le wifi s’affichera ici le {day}.",
+      "wifiClosed": "Le wifi n’est plus affiché depuis votre départ.",
+      "equipment": "Modes d’emploi",
+      "warnings": "Points d’attention",
+      "photos": "Photos du logement"
+    },
+    "rules": {
+      "title": "Règles & départ",
+      "pets": {
+        "label": "Animaux",
+        "allowed": "Acceptés",
+        "forbidden": "Non acceptés"
+      },
+      "smoking": {
+        "label": "Tabac",
+        "allowed": "Autorisé",
+        "forbidden": "Logement non-fumeur"
+      },
+      "parties": {
+        "label": "Fêtes",
+        "allowed": "Autorisées",
+        "forbidden": "Interdites"
+      },
+      "quietHours": "Heures calmes",
+      "quietHoursRange": "{from} à {to}",
+      "departureAt": "Départ avant {time} le jour du départ."
+    },
+    "checklist": {
+      "title": "Check-list de départ",
+      "progress": "{done} sur {total}",
+      "remaining": "{count, plural, one {Encore # étape à cocher} other {Encore # étapes à cocher}}",
+      "confirm": "Confirmer mon départ",
+      "confirmHint": "La conciergerie est prévenue et lance le ménage.",
+      "error": "Impossible de confirmer votre départ. Réessayez dans un instant.",
+      "allDone": "Tout est prêt, merci !"
+    },
+    "neighborhood": {
+      "title": "Quartier",
+      "description": "Nos adresses testées, à pied depuis le logement.",
+      "categories": "Catégories",
+      "empty": "Aucune adresse pour le moment.",
+      "walk": "{minutes} min à pied",
+      "category": {
+        "eat": "Manger",
+        "drink": "Boire",
+        "see": "Voir",
+        "around": "Alentours",
+        "practical": "Pratique"
+      }
+    },
+    "contacts": {
+      "title": "Contacts",
+      "concierge": "Conciergerie Guest Adam",
+      "call": "Appeler",
+      "email": "E-mail",
+      "missing": "Coordonnées à renseigner dans le back-office.",
+      "emergencies": "Urgences",
+      "numbers": {
+        "europeanEmergency": "Numéro d’urgence européen",
+        "medical": "SAMU, urgence médicale",
+        "fire": "Pompiers",
+        "police": "Police",
+        "doctorOnCall": "Médecin de garde"
+      }
+    },
+    "extras": {
+      "title": "Extras",
+      "description": "Réservez en ligne, confirmé dès le paiement.",
+      "empty": "Aucun extra proposé pour ce logement.",
+      "bookBy": "À réserver avant le {deadline}",
+      "closed": "Plus réservable pour ce séjour",
+      "priceFrom": "dès {price}",
+      "choose": "Choisir",
+      "myOrders": "Mes commandes",
+      "kinds": {
+        "earlyCheckIn": "Arrivée anticipée",
+        "lateCheckOut": "Départ tardif",
+        "breakfast": "Petit-déjeuner",
+        "transfer": "Transfert",
+        "bikeRental": "Location de vélos",
+        "dinner": "Dîner",
+        "bundle": "Pack"
+      },
+      "seeAll": "Tout voir",
+      "book": "Réserver"
+    },
+    "extraForm": {
+      "day": "Jour",
+      "items": "Composez votre panier",
+      "decrease": "Retirer un",
+      "increase": "Ajouter un",
+      "route": "Trajet",
+      "menu": "Menu",
+      "pickupTime": "Heure de prise en charge",
+      "roundTrip": "Aller-retour",
+      "units": "Nombre de vélos",
+      "people": "Nombre de personnes",
+      "days": "Nombre de jours",
+      "total": "Total",
+      "addToCart": "Ajouter au panier"
+    },
+    "cart": {
+      "title": "Panier",
+      "openWithCount": "Ouvrir le panier, {count, plural, one {# extra} other {# extras}}",
+      "loading": "Chargement du panier",
+      "empty": "Votre panier est vide.",
+      "browseExtras": "Voir les extras",
+      "total": "Total",
+      "confirmationRule": "Vos extras sont confirmés dès le paiement validé.",
+      "pay": "Payer",
+      "securedBy": "Paiement sécurisé par Stripe",
+      "emptyBody": "Ajoutez un extra depuis le catalogue : il apparaîtra ici avant le paiement.",
+      "removeLine": "Retirer {name} du panier",
+      "addMore": "Ajouter un autre extra",
+      "redirecting": "Redirection…",
+      "countInCart": "{count, plural, one {# extra dans le panier} other {# extras dans le panier}}"
+    },
+    "checkout": {
+      "redirecting": "Redirection vers le paiement…",
+      "errors": {
+        "PAYMENTS_NOT_CONFIGURED": "Le paiement en ligne n’est pas encore activé. Contactez la conciergerie pour réserver.",
+        "DEADLINE_PASSED": "La date limite de réservation de cet extra est passée.",
+        "EXTRA_INACTIVE": "Cet extra n’est plus proposé.",
+        "INVALID_SERVICE_DAY": "Ce jour ne fait pas partie de votre séjour.",
+        "EMPTY_SELECTION": "Choisissez au moins un article.",
+        "UNKNOWN": "Le paiement n’a pas pu démarrer. Réessayez dans un instant.",
+        "NETWORK_ERROR": "Connexion perdue. Vérifiez votre réseau et réessayez."
+      }
+    },
+    "orders": {
+      "title": "Mes commandes",
+      "empty": "Aucune commande pour l’instant.",
+      "number": "Commande n° {number}",
+      "processing": "Votre banque a validé, nous attendons la confirmation de Stripe. Cela prend quelques secondes.",
+      "status": {
+        "pendingPayment": "En attente de paiement",
+        "paid": "Confirmée",
+        "delivered": "Livrée",
+        "cancelled": "Annulée"
+      },
+      "paidTitle": "C’est réservé !",
+      "paidBody": "Paiement reçu. La conciergerie s’occupe de tout, vous n’avez plus rien à faire.",
+      "processingTitle": "Paiement en cours de confirmation",
+      "refresh": "Actualiser",
+      "emptyBody": "Petit-déjeuner, transfert, départ tardif : réservez en quelques gestes, c’est confirmé dès le paiement.",
+      "browseExtras": "Voir les extras"
+    },
+    "assistant": {
+      "open": "Une question ?",
+      "title": "Une question ?",
+      "subtitle": "Réponses tirées de votre livret",
+      "close": "Fermer",
+      "empty": "Posez votre question sur le logement, le quartier ou les extras.",
+      "thinking": "Recherche dans votre livret…",
+      "unavailable": "L’assistant n’est pas disponible pour le moment.",
+      "contactConcierge": "Contacter la conciergerie",
+      "error": "La réponse n’a pas pu être générée. Réessayez dans un instant.",
+      "inputLabel": "Votre question",
+      "placeholder": "Posez votre question…",
+      "send": "Envoyer",
+      "suggestions": {
+        "wifi": "Quel est le mot de passe du wifi ?",
+        "parking": "Où se garer ?",
+        "checkout": "À quelle heure faut-il partir ?"
+      },
+      "privacy": "Vos questions sont conservées pour que la conciergerie puisse vous aider et améliorer le livret."
+    },
+    "meta": {
+      "guidebook": "Livret d’accueil"
+    }
+  },
+  "admin": {
+    "login": {
+      "title": "Connexion au back-office",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "invalidCredentials": "E-mail ou mot de passe incorrect.",
+      "tooManyAttempts": "Trop de tentatives. Réessayez dans 15 minutes."
+    },
+    "nav": {
+      "backOffice": "Back-office",
+      "daily": "Au quotidien",
+      "setup": "Configuration",
+      "reservations": "Réservations",
+      "orders": "Commandes",
+      "properties": "Logements",
+      "providers": "Prestataires",
+      "stats": "Statistiques",
+      "logout": "Déconnexion",
+      "openMenu": "Ouvrir le menu",
+      "dashboard": "Aujourd’hui",
+      "team": "Équipe",
+      "questions": "Questions"
+    },
+    "reservations": {
+      "title": "Réservations",
+      "description": "Chaque réservation a son lien de livret, à envoyer au voyageur avant le séjour.",
+      "noProperty": "Ajoutez d’abord un logement.",
+      "empty": {
+        "upcoming": "Aucun séjour à venir",
+        "past": "Aucun séjour passé",
+        "cancelled": "Aucune réservation annulée"
+      },
+      "regenerate": "Nouveau lien",
+      "regenerateConfirm": "L’ancien lien cessera de fonctionner immédiatement. Pensez à envoyer le nouveau au voyageur.",
+      "columns": {
+        "reference": "Réf.",
+        "guest": "Voyageur",
+        "property": "Logement",
+        "stay": "Séjour",
+        "link": "Lien du livret",
+        "status": "Statut"
+      },
+      "form": {
+        "property": "Logement",
+        "reference": "Référence",
+        "guestName": "Nom du voyageur",
+        "guestNamePlaceholder": "Prénom Nom",
+        "guestEmail": "E-mail du voyageur (facultatif)",
+        "arrival": "Arrivée",
+        "departure": "Départ",
+        "guestCount": "Nombre de voyageurs (facultatif)",
+        "language": "Langue du livret",
+        "timesHint": "Arrivée et départ aux heures standard du logement, heure de Paris.",
+        "submit": "Créer et obtenir le lien",
+        "created": "Réservation {reference} créée",
+        "link": "le lien du livret",
+        "saving": "Enregistrement…",
+        "save": "Enregistrer",
+        "saved": "Modifications enregistrées.",
+        "createdBody": "Copiez le lien et envoyez-le au voyageur avec l’e-mail de bienvenue.",
+        "createAnother": "Créer une autre réservation",
+        "openReservation": "Voir la réservation"
+      },
+      "new": "Nouvelle réservation",
+      "newDescription": "Le lien du livret est créé tout de suite, prêt à copier dans l’e-mail de bienvenue.",
+      "filter": "Filtrer les réservations",
+      "filters": {
+        "upcoming": "À venir et en cours",
+        "past": "Passées",
+        "cancelled": "Annulées"
+      },
+      "emptyBody": "Créez une réservation pour obtenir le lien du livret du voyageur.",
+      "addProperty": "Ajouter un logement",
+      "open": "Ouvrir la réservation {reference}",
+      "regenerateTitle": "Remplacer le lien du livret ?",
+      "restore": "Rétablir la réservation",
+      "cancel": "Annuler la réservation",
+      "cancelTitle": "Annuler cette réservation ?",
+      "cancelConfirm": "Le lien du livret cessera de fonctionner immédiatement. Vous pourrez rétablir la réservation plus tard.",
+      "details": "Voyageur et séjour",
+      "ordersTitle": "Extras commandés",
+      "noOrders": "Aucun extra commandé pour ce séjour.",
+      "guestLinkTitle": "Lien du livret",
+      "linkClosed": "La réservation est annulée : le lien ne fonctionne plus.",
+      "openGuidebook": "Ouvrir",
+      "timelineTitle": "Déroulé du séjour",
+      "timeline": {
+        "arrival": "Arrivée prévue",
+        "checkedIn": "Arrivée confirmée par le voyageur",
+        "departure": "Départ prévu",
+        "checkedOut": "Départ confirmé par le voyageur",
+        "notYet": "Pas encore"
+      },
+      "cancelledTitle": "Réservation annulée",
+      "cancelSection": "Annulation",
+      "restoreHint": "Rétablir la réservation rouvre le même lien de livret.",
+      "cancelHint": "Le voyageur ne pourra plus ouvrir son livret."
+    },
+    "orders": {
+      "title": "Commandes",
+      "description": "Extras payés par les voyageurs, du plus proche au plus lointain.",
+      "filter": "Filtrer les commandes",
+      "filters": {
+        "paid": "À livrer",
+        "delivered": "Livrées",
+        "cancelled": "Annulées"
+      },
+      "empty": {
+        "paid": "Rien à livrer pour l’instant",
+        "delivered": "Aucune commande livrée pour l’instant",
+        "cancelled": "Aucune commande annulée"
+      },
+      "markDelivered": "Marquer comme livrée",
+      "saving": "Enregistrement…",
+      "cancel": "Annuler",
+      "cancelTitle": "Annuler la commande #{number} ?",
+      "cancelConfirm": "La commande ne sera pas livrée. Le remboursement se fait dans le tableau de bord Stripe.",
+      "paidAt": "Payée le {date}",
+      "noProvider": "Sans prestataire",
+      "line": {
+        "people": "{count, plural, one {# personne} other {# personnes}}",
+        "roundTrip": "aller-retour",
+        "units": "{count, plural, one {# vélo} other {# vélos}}",
+        "days": "{count, plural, one {# jour} other {# jours}}"
+      }
+    },
+    "stats": {
+      "title": "Statistiques",
+      "description": "Extras payés, depuis le début.",
+      "revenue": "Chiffre d’affaires des extras",
+      "orders": "Commandes payées",
+      "topExtras": "Extras les plus vendus",
+      "empty": "Aucune vente pour l’instant.",
+      "columns": {
+        "extra": "Extra",
+        "sold": "Ventes",
+        "revenue": "Chiffre d’affaires"
+      }
+    },
+    "providers": {
+      "title": "Prestataires",
+      "description": "Partenaires qui réalisent les extras, et ménage.",
+      "empty": "Aucun prestataire.",
+      "noContact": "Coordonnées à renseigner",
+      "columns": {
+        "name": "Nom",
+        "role": "Rôle",
+        "contact": "Contact",
+        "extras": "Extras"
+      },
+      "roles": {
+        "transport": "Transport",
+        "bikes": "Vélos",
+        "catering": "Traiteur",
+        "bakery": "Boulangerie",
+        "cleaning": "Ménage"
+      },
+      "new": "Nouveau prestataire",
+      "emptyBody": "Ajoutez les partenaires qui livrent les extras pour savoir qui prévenir à chaque commande.",
+      "edit": "Modifier",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "delete": "Supprimer",
+      "deleteTitle": "Supprimer ce prestataire ?",
+      "deleteConfirm": "Ses extras resteront en vente, sans prestataire associé.",
+      "saving": "Enregistrement…",
+      "save": "Enregistrer"
+    },
+    "properties": {
+      "title": "Logements",
+      "description": "Informations, livret et extras de chaque logement.",
+      "times": "Arrivée {checkIn}, départ {checkOut}",
+      "preview": "Voir comme le voyageur",
+      "noReservation": "Créez une réservation pour prévisualiser le livret",
+      "new": "Nouveau logement",
+      "newDescription": "Le livret sera vide : vous le remplirez à l’étape suivante.",
+      "empty": "Aucun logement",
+      "emptyBody": "Ajoutez un logement pour créer son livret et ses réservations.",
+      "extraCount": "{count, plural, =0 {Aucun extra} one {# extra} other {# extras}}",
+      "reservationCount": "{count, plural, =0 {Aucune réservation} one {# réservation} other {# réservations}}",
+      "sections": "Sections du logement",
+      "tabs": {
+        "info": "Informations",
+        "guidebook": "Livret",
+        "extras": "Extras et prix"
+      },
+      "extrasHint": "Les extras masqués n’apparaissent plus dans le livret ; les commandes passées sont conservées.",
+      "newExtra": "Nouvel extra",
+      "noExtras": "Aucun extra",
+      "noExtrasBody": "Proposez des services payants : arrivée anticipée, petit-déjeuner, transfert…",
+      "noProvider": "Sans prestataire",
+      "editExtra": "Modifier {name}",
+      "form": {
+        "general": "Logement",
+        "name": "Nom",
+        "slug": "Identifiant",
+        "slugHint": "Minuscules, chiffres et tirets.",
+        "address": "Adresse",
+        "checkIn": "Arrivée à partir de",
+        "checkOut": "Départ avant",
+        "access": "Accès",
+        "accessHint": "Visibles par le voyageur de la veille de l’arrivée au jour du départ uniquement.",
+        "doorCode": "Code de la porte",
+        "wifiNetwork": "Réseau wifi",
+        "wifiPassword": "Mot de passe wifi",
+        "timesHint": "Les nouvelles heures s’appliquent aux réservations créées ensuite.",
+        "saved": "Modifications enregistrées.",
+        "saving": "Enregistrement…",
+        "save": "Enregistrer",
+        "create": "Créer et remplir le livret"
+      }
+    },
+    "dashboard": {
+      "title": "Aujourd’hui",
+      "arrivals": "Arrivées",
+      "departures": "Départs",
+      "inHouse": "En séjour",
+      "toDeliver": "À livrer",
+      "arrivalsToday": "Arrivées du jour",
+      "departuresToday": "Départs du jour",
+      "nobody": "Personne aujourd’hui.",
+      "deliveries": "Livraisons d’aujourd’hui et de demain",
+      "allOrders": "Toutes les commandes",
+      "noDeliveries": "Rien à livrer aujourd’hui ni demain",
+      "noDeliveriesBody": "Les extras payés par les voyageurs apparaîtront ici, avec le prestataire à prévenir.",
+      "today": "Aujourd’hui",
+      "tomorrow": "Demain",
+      "noProvider": "Sans prestataire"
+    },
+    "phases": {
+      "upcoming": "À venir",
+      "dayBeforeArrival": "Arrive demain",
+      "arrivalDay": "Arrive aujourd’hui",
+      "checkedIn": "Arrivé",
+      "duringStay": "En séjour",
+      "dayBeforeDeparture": "Part demain",
+      "departureDay": "Part aujourd’hui",
+      "ended": "Terminé",
+      "cancelled": "Annulée"
+    },
+    "orderStatus": {
+      "pendingPayment": "En attente de paiement",
+      "paid": "À livrer",
+      "delivered": "Livrée",
+      "cancelled": "Annulée"
+    },
+    "guidebook": {
+      "welcome": "Accueil",
+      "welcomeText": "Message de bienvenue",
+      "arrivalSteps": "Étapes d’arrivée",
+      "arrivalStepsHint": "Le jour de l’arrivée, le voyageur les suit une par une. Le code de la porte s’affiche à l’étape 2.",
+      "addStep": "Ajouter une étape",
+      "step": "Étape {number}",
+      "routes": "Venir au logement",
+      "addRoute": "Ajouter un itinéraire",
+      "route": "Itinéraire {number}",
+      "routeFrom": "Depuis",
+      "routeDirections": "Itinéraire",
+      "routeDuration": "Durée",
+      "parking": "Stationnement",
+      "equipment": "Équipements",
+      "addEquipment": "Ajouter un équipement",
+      "item": "Élément {number}",
+      "equipmentName": "Nom",
+      "equipmentInstructions": "Mode d’emploi",
+      "warnings": "Points d’attention",
+      "warningsHint": "Affichés en évidence dès l’arrivée.",
+      "addWarning": "Ajouter un point d’attention",
+      "warning": "Point d’attention",
+      "rules": "Règles de la maison",
+      "rule": {
+        "pets": "Animaux acceptés",
+        "smoking": "Fumeurs acceptés",
+        "parties": "Fêtes autorisées"
+      },
+      "quietFrom": "Silence à partir de",
+      "quietTo": "jusqu’à",
+      "checklist": "Liste de départ",
+      "checklistHint": "Le voyageur coche chaque point avant de confirmer son départ.",
+      "addChecklistItem": "Ajouter un point",
+      "checklistItem": "Point à vérifier",
+      "places": "Quartier",
+      "addPlace": "Ajouter une adresse",
+      "placeCategory": "Catégorie",
+      "category": {
+        "eat": "Manger",
+        "drink": "Boire un verre",
+        "see": "À voir",
+        "around": "Aux alentours",
+        "practical": "Pratique"
+      },
+      "placeName": "Nom",
+      "placeDescription": "Description",
+      "placeAddress": "Adresse",
+      "placeWalk": "Minutes à pied",
+      "contacts": "Contacts",
+      "conciergePhone": "Téléphone de la conciergerie",
+      "conciergeEmail": "E-mail de la conciergerie",
+      "openingHours": "Horaires",
+      "saving": "Enregistrement…",
+      "saved": "Livret enregistré. Les voyageurs voient déjà la nouvelle version.",
+      "unsaved": "Modifications non enregistrées",
+      "upToDate": "Livret à jour",
+      "discard": "Annuler les modifications",
+      "save": "Enregistrer le livret",
+      "sectionsLabel": "Sections du livret",
+      "sectionInvalid": "Contient une erreur",
+      "sections": {
+        "welcome": "Accueil & photos",
+        "arrival": "Arrivée",
+        "accommodation": "Logement",
+        "rules": "Règles & départ",
+        "places": "Quartier",
+        "contacts": "Contacts"
+      },
+      "sectionHints": {
+        "welcome": "La première chose que voit le voyageur en ouvrant son livret.",
+        "arrival": "Le guide pas à pas du jour de l’arrivée, et comment venir.",
+        "accommodation": "Modes d’emploi et points d’attention, montrés dès le check-in.",
+        "rules": "Règles de la maison et liste à cocher avant de partir.",
+        "places": "Vos adresses autour du logement, classées par catégorie.",
+        "contacts": "Comment joindre la conciergerie. Les numéros d’urgence sont ajoutés automatiquement."
+      },
+      "photos": "Photos du logement",
+      "photosHint": "La première est la couverture de l’accueil du livret. Les autres s’affichent en galerie.",
+      "stepPhoto": "Photo de l’étape {number}",
+      "equipmentHint": "Une photo de l’appareil aide beaucoup à le reconnaître.",
+      "equipmentPhoto": "Photo de l’équipement",
+      "placesHint": "Cliquez sur une adresse pour la modifier.",
+      "placePhoto": "Photo de l’adresse"
+    },
+    "extras": {
+      "new": "Nouvel extra",
+      "general": "Présentation",
+      "kind": "Type",
+      "kinds": {
+        "earlyCheckIn": "Arrivée anticipée",
+        "lateCheckOut": "Départ tardif",
+        "breakfast": "Petit-déjeuner",
+        "transfer": "Transfert",
+        "bikeRental": "Location de vélos",
+        "dinner": "Dîner",
+        "bundle": "Pack"
+      },
+      "slug": "Identifiant",
+      "slugHint": "Adresse de l’extra dans le livret. Minuscules, chiffres et tirets.",
+      "name": "Nom",
+      "description": "Description",
+      "includes": "Contenu du pack",
+      "pricing": "Prix",
+      "pricingHint": "Les prix sont recalculés par le serveur à chaque commande.",
+      "pricingMode": "Mode de tarification",
+      "modes": {
+        "flat": "Prix fixe",
+        "perUnitPerDay": "Par unité et par jour",
+        "items": "Articles à la pièce",
+        "optionPerPerson": "Menu par personne",
+        "route": "Trajet (aller-retour = ×2)"
+      },
+      "price": "Prix",
+      "pricePerUnitPerDay": "Prix par unité et par jour",
+      "pricePerPerson": "Prix par personne",
+      "pricePerTrip": "Prix du trajet",
+      "addOption": "Ajouter une option",
+      "option": "Option {number}",
+      "optionName": "Nom de l’option",
+      "deadline": "Date limite de réservation",
+      "deadlineHint": "Après cette limite, l’extra n’est plus proposé au voyageur.",
+      "deadlineType": "Règle",
+      "deadlineTypes": {
+        "dayBefore": "Jours avant, à une heure fixe",
+        "hoursBefore": "Heures avant"
+      },
+      "anchor": "Avant",
+      "anchors": {
+        "arrival": "l’arrivée",
+        "departure": "le départ",
+        "service": "le jour de la prestation"
+      },
+      "daysBefore": "Jours avant",
+      "at": "À",
+      "hours": "Heures avant",
+      "operations": "Organisation",
+      "provider": "Prestataire",
+      "noProvider": "Aucun",
+      "position": "Ordre d’affichage",
+      "positionHint": "Le plus petit en premier.",
+      "active": "Visible dans le livret",
+      "saving": "Enregistrement…",
+      "save": "Enregistrer l’extra",
+      "pricesApplyToNewOrders": "Les nouveaux prix s’appliquent aux prochaines commandes.",
+      "toggleActive": "Afficher {name} dans le livret",
+      "toggleFailed": "Échec, réessayez",
+      "visible": "Visible",
+      "hidden": "Masqué",
+      "photo": "Photo de l’extra"
+    },
+    "team": {
+      "title": "Équipe",
+      "description": "Les personnes qui ont accès au back-office.",
+      "you": "Vous",
+      "since": "depuis le {date}",
+      "addTitle": "Ajouter un membre",
+      "name": "Nom",
+      "email": "E-mail",
+      "password": "Mot de passe provisoire",
+      "passwordHint": "{count} caractères minimum. À transmettre de vive voix ; la personne pourra le changer.",
+      "added": "Accès créé pour {email}.",
+      "add": "Donner l’accès",
+      "remove": "Retirer l’accès",
+      "removeTitle": "Retirer l’accès de {email} ?",
+      "removeConfirm": "Cette personne ne pourra plus se connecter au back-office.",
+      "passwordTitle": "Mon mot de passe",
+      "currentPassword": "Mot de passe actuel",
+      "newPassword": "Nouveau mot de passe",
+      "passwordChanged": "Mot de passe modifié.",
+      "changePassword": "Changer le mot de passe"
+    },
+    "images": {
+      "addShort": "Ajouter",
+      "dropHint": "Glissez une photo ici ou cliquez pour choisir",
+      "dropManyHint": "Glissez des photos ici ou cliquez pour en choisir",
+      "uploading": "Envoi en cours…",
+      "replaceShort": "Remplacer",
+      "remove": "Retirer : {label}",
+      "removeShort": "Retirer",
+      "cover": "Couverture",
+      "altFr": "Description (FR)",
+      "altEn": "Description (EN)",
+      "altFrLabel": "Description en français de la photo {number}",
+      "altEnLabel": "Description en anglais de la photo {number}",
+      "moveBefore": "Avancer la photo {number}",
+      "moveAfter": "Reculer la photo {number}",
+      "removePhoto": "Retirer la photo {number}",
+      "galleryHint": "{max} photos au plus. JPEG, PNG, WebP ou AVIF, 15 Mo maximum ; elles sont redimensionnées automatiquement.",
+      "errors": {
+        "IMAGE_TOO_LARGE": "Photo trop lourde : 15 Mo maximum.",
+        "IMAGE_TYPE": "Format non pris en charge : utilisez JPEG, PNG, WebP ou AVIF.",
+        "IMAGE_UNREADABLE": "Ce fichier n’a pas pu être lu comme une image.",
+        "UPLOAD_FAILED": "L’envoi a échoué. Vérifiez la connexion et réessayez."
+      }
+    },
+    "assistant": {
+      "title": "Questions à l’assistant",
+      "description": "Ce que les voyageurs demandent à l’assistant du livret. Les conversations sont supprimées {days} jours après le départ.",
+      "filter": "Filtrer les questions",
+      "filters": {
+        "notInGuidebook": "À traiter",
+        "all": "Toutes"
+      },
+      "empty": {
+        "notInGuidebook": "Aucune question sans réponse",
+        "all": "Aucune question pour le moment"
+      },
+      "emptyBody": "Quand l’assistant ne trouve pas la réponse dans le livret, la question apparaît ici : complétez le livret ou rappelez le voyageur.",
+      "outcome": {
+        "answered": "Répondu",
+        "notInGuidebook": "Pas dans le livret",
+        "offTopic": "Hors sujet"
+      },
+      "reservationTitle": "Questions à l’assistant",
+      "reservationEmpty": "Le voyageur n’a encore rien demandé à l’assistant."
+    }
+  }
+}

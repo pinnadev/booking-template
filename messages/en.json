@@ -1,0 +1,796 @@
+{
+  "app": {
+    "name": "Guest Adam"
+  },
+  "common": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "language": "Language",
+    "copyFailed": "Could not copy",
+    "cancel": "Cancel",
+    "errors": {
+      "UNKNOWN": "Something went wrong. Please try again in a moment.",
+      "NETWORK_ERROR": "No connection. Check your network and try again.",
+      "NOT_FOUND": "This item no longer exists. Reload the page.",
+      "INVALID_INPUT": "Some fields are missing or invalid: they are marked in red.",
+      "UNAUTHENTICATED": "Your session has expired. Please sign in again.",
+      "DUPLICATE_REFERENCE": "This reference is already used by another reservation.",
+      "DUPLICATE_SLUG": "This identifier is already used. Pick another one.",
+      "DUPLICATE_EMAIL": "An account already exists with this email.",
+      "WRONG_PASSWORD": "The current password is wrong.",
+      "CANNOT_DELETE_SELF": "You cannot remove your own account.",
+      "LAST_ADMIN": "At least one account must remain.",
+      "INVALID_ORDER": "This order has already changed status. Reload the page."
+    },
+    "list": {
+      "moveUp": "Move {item} up",
+      "moveDown": "Move {item} down",
+      "remove": "Remove {item}"
+    },
+    "stepper": {
+      "decrease": "One less: {label}",
+      "increase": "One more: {label}"
+    },
+    "skipToContent": "Skip to content",
+    "languageNames": {
+      "fr": "Français",
+      "en": "English"
+    }
+  },
+  "guest": {
+    "notFound": {
+      "title": "This link does not work",
+      "body": "It may have been replaced. Use the latest link Guest Adam sent you or contact the concierge."
+    },
+    "nav": {
+      "label": "Guidebook navigation",
+      "home": "Home",
+      "arrival": "Arrival",
+      "accommodation": "Apartment",
+      "rules": "Rules & departure",
+      "neighborhood": "Neighbourhood",
+      "extras": "Extras",
+      "contacts": "Contacts",
+      "more": "More",
+      "orders": "My orders",
+      "language": "Guidebook language",
+      "next": "Next chapter",
+      "hints": {
+        "arrival": "Access, code, parking",
+        "accommodation": "Wifi, appliances",
+        "rules": "Quiet hours, check-out",
+        "neighborhood": "Our picks nearby",
+        "extras": "Services to book",
+        "contacts": "Who to call"
+      }
+    },
+    "stay": {
+      "arrival": "Arrival",
+      "departure": "Departure",
+      "from": "from {time}",
+      "before": "before {time}",
+      "guests": "{count, plural, one {# guest} other {# guests}}",
+      "reference": "Ref. {reference}"
+    },
+    "access": {
+      "wifi": "Wifi",
+      "network": "Network",
+      "password": "Password"
+    },
+    "home": {
+      "prepareArrival": "Prepare my arrival",
+      "prepareArrivalBody": "Door code, directions, parking",
+      "bookBeforeArrival": "Book before you arrive",
+      "upcoming": {
+        "title": "Hello {name}, your stay is coming up",
+        "body": "The door code and the wifi will show here on {day}."
+      },
+      "dayBeforeArrival": {
+        "title": "Hello {name}, see you tomorrow",
+        "body": "Your access code and the wifi are now available."
+      },
+      "arrivalDay": {
+        "eyebrow": "Today, apartment ready at {time}",
+        "title": "Welcome to Bordeaux",
+        "body": "Follow the guide to the door, everything is self check-in.",
+        "guideTitle": "Find the apartment",
+        "stepOf": "Step {current} of {total}",
+        "doorCode": "the door code",
+        "next": "Done, next step",
+        "gotKeys": "I have the keys",
+        "previous": "Previous step",
+        "needHelp": "I need help",
+        "askQuestion": "Ask a question",
+        "callConcierge": "Contact the concierge",
+        "error": "Your arrival could not be saved. Try again in a moment.",
+        "stepAnnounce": "Step {current} of {total}:"
+      },
+      "checkedIn": {
+        "eyebrow": "Checked in",
+        "title": "Make yourself at home, {name}",
+        "body": "What you need for your first minutes in the apartment.",
+        "firstMinutes": "When you arrive"
+      },
+      "duringStay": {
+        "title": "Have a nice day in Chartrons",
+        "prepare": "Plan what is next",
+        "neighborhood": "Our places",
+        "neighborhoodBody": "Eat, drink, see, on foot"
+      },
+      "dayBeforeDeparture": {
+        "eyebrow": "Tomorrow, check-out before {time}",
+        "title": "Get ready to leave, gently",
+        "body": "A few things tonight, and tomorrow you only need to close the door.",
+        "moreTime": "Need more time?"
+      },
+      "departureDay": {
+        "eyebrow": "Today, check-out before {time}",
+        "title": "Last checks",
+        "body": "Tick as you go, then confirm your departure."
+      },
+      "ended": {
+        "eyebrow": "Stay over",
+        "title": "Thank you for staying with us, {name}",
+        "body": "We hope you enjoyed Chartrons. See you soon at Guest Adam.",
+        "orderNumber": "Order no. {number}",
+        "forgotSomething": "Forgot something? Contact us",
+        "accessClosed": "The door code and the wifi are hidden since you left.",
+        "summary": "Your stay",
+        "nights": "{count, plural, one {# night in Bordeaux} other {# nights in Bordeaux}}"
+      },
+      "photos": "Photos of the property",
+      "photoCount": "{count} photos",
+      "morePhotos": "+{count} photos",
+      "contents": "The whole guidebook"
+    },
+    "arrival": {
+      "title": "Arrival",
+      "address": "Address",
+      "openDirections": "Open directions",
+      "doorCode": "Door code",
+      "codeLocked": "Visible from {day}, the day before you arrive.",
+      "codeClosed": "The door code is hidden since you left.",
+      "findIt": "Find the apartment",
+      "gettingHere": "Getting here",
+      "parking": "Parking"
+    },
+    "accommodation": {
+      "title": "Apartment",
+      "wifiLocked": "The wifi will show here on {day}.",
+      "wifiClosed": "The wifi is hidden since you left.",
+      "equipment": "How things work",
+      "warnings": "Good to know",
+      "photos": "Photos of the property"
+    },
+    "rules": {
+      "title": "Rules & departure",
+      "pets": {
+        "label": "Pets",
+        "allowed": "Allowed",
+        "forbidden": "Not allowed"
+      },
+      "smoking": {
+        "label": "Smoking",
+        "allowed": "Allowed",
+        "forbidden": "Non-smoking apartment"
+      },
+      "parties": {
+        "label": "Parties",
+        "allowed": "Allowed",
+        "forbidden": "Not allowed"
+      },
+      "quietHours": "Quiet hours",
+      "quietHoursRange": "{from} to {to}",
+      "departureAt": "Check-out before {time} on departure day."
+    },
+    "checklist": {
+      "title": "Check-out checklist",
+      "progress": "{done} of {total}",
+      "remaining": "{count, plural, one {# step left to tick} other {# steps left to tick}}",
+      "confirm": "Confirm my departure",
+      "confirmHint": "The concierge is notified and starts the cleaning.",
+      "error": "Your departure could not be confirmed. Try again in a moment.",
+      "allDone": "All set, thank you!"
+    },
+    "neighborhood": {
+      "title": "Neighbourhood",
+      "description": "Places we tried, on foot from the apartment.",
+      "categories": "Categories",
+      "empty": "No places yet.",
+      "walk": "{minutes} min walk",
+      "category": {
+        "eat": "Eat",
+        "drink": "Drink",
+        "see": "See",
+        "around": "Around",
+        "practical": "Practical"
+      }
+    },
+    "contacts": {
+      "title": "Contacts",
+      "concierge": "Guest Adam concierge",
+      "call": "Call",
+      "email": "Email",
+      "missing": "Contact details to be filled in the back-office.",
+      "emergencies": "Emergencies",
+      "numbers": {
+        "europeanEmergency": "European emergency number",
+        "medical": "Medical emergency (SAMU)",
+        "fire": "Fire brigade",
+        "police": "Police",
+        "doctorOnCall": "Doctor on call"
+      }
+    },
+    "extras": {
+      "title": "Extras",
+      "description": "Book online, confirmed as soon as it is paid.",
+      "empty": "No extras for this apartment.",
+      "bookBy": "Book before {deadline}",
+      "closed": "No longer available for this stay",
+      "priceFrom": "from {price}",
+      "choose": "Choose",
+      "myOrders": "My orders",
+      "kinds": {
+        "earlyCheckIn": "Early check-in",
+        "lateCheckOut": "Late check-out",
+        "breakfast": "Breakfast",
+        "transfer": "Transfer",
+        "bikeRental": "Bike rental",
+        "dinner": "Dinner",
+        "bundle": "Bundle"
+      },
+      "seeAll": "See all",
+      "book": "Book"
+    },
+    "extraForm": {
+      "day": "Day",
+      "items": "Build your basket",
+      "decrease": "Remove one",
+      "increase": "Add one",
+      "route": "Route",
+      "menu": "Menu",
+      "pickupTime": "Pick-up time",
+      "roundTrip": "Return trip",
+      "units": "Number of bikes",
+      "people": "Number of people",
+      "days": "Number of days",
+      "total": "Total",
+      "addToCart": "Add to cart"
+    },
+    "cart": {
+      "title": "Cart",
+      "openWithCount": "Open the cart, {count, plural, one {# extra} other {# extras}}",
+      "loading": "Loading the cart",
+      "empty": "Your cart is empty.",
+      "browseExtras": "See the extras",
+      "total": "Total",
+      "confirmationRule": "Your extras are confirmed as soon as the payment goes through.",
+      "pay": "Pay",
+      "securedBy": "Secure payment by Stripe",
+      "emptyBody": "Add an extra from the catalogue: it will show up here before you pay.",
+      "removeLine": "Remove {name} from the cart",
+      "addMore": "Add another extra",
+      "redirecting": "Redirecting…",
+      "countInCart": "{count, plural, one {# extra in the cart} other {# extras in the cart}}"
+    },
+    "checkout": {
+      "redirecting": "Opening the payment…",
+      "errors": {
+        "PAYMENTS_NOT_CONFIGURED": "Online payment is not enabled yet. Contact the concierge to book.",
+        "DEADLINE_PASSED": "The booking deadline for this extra has passed.",
+        "EXTRA_INACTIVE": "This extra is no longer available.",
+        "INVALID_SERVICE_DAY": "This day is not part of your stay.",
+        "EMPTY_SELECTION": "Choose at least one item.",
+        "UNKNOWN": "The payment could not start. Try again in a moment.",
+        "NETWORK_ERROR": "Connection lost. Check your network and try again."
+      }
+    },
+    "orders": {
+      "title": "My orders",
+      "empty": "No orders yet.",
+      "number": "Order no. {number}",
+      "processing": "Your bank approved it, we are waiting for Stripe to confirm. It takes a few seconds.",
+      "status": {
+        "pendingPayment": "Waiting for payment",
+        "paid": "Confirmed",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      },
+      "paidTitle": "You’re booked!",
+      "paidBody": "Payment received. The concierge takes care of everything, there is nothing left for you to do.",
+      "processingTitle": "Confirming your payment",
+      "refresh": "Refresh",
+      "emptyBody": "Breakfast, transfer, late check-out: book in a few taps, confirmed as soon as you pay.",
+      "browseExtras": "Browse extras"
+    },
+    "assistant": {
+      "open": "Any question?",
+      "title": "Any question?",
+      "subtitle": "Answers from your guidebook",
+      "close": "Close",
+      "empty": "Ask about the apartment, the neighbourhood or the extras.",
+      "thinking": "Looking in your guidebook…",
+      "unavailable": "The assistant is not available right now.",
+      "contactConcierge": "Contact the concierge",
+      "error": "No answer could be generated. Try again in a moment.",
+      "inputLabel": "Your question",
+      "placeholder": "Ask your question…",
+      "send": "Send",
+      "suggestions": {
+        "wifi": "What is the wifi password?",
+        "parking": "Where can I park?",
+        "checkout": "What time is check-out?"
+      },
+      "privacy": "Your questions are kept so the concierge can help you and improve the guidebook."
+    },
+    "meta": {
+      "guidebook": "Welcome guide"
+    }
+  },
+  "admin": {
+    "login": {
+      "title": "Back-office sign-in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "invalidCredentials": "Wrong email or password.",
+      "tooManyAttempts": "Too many attempts. Try again in 15 minutes."
+    },
+    "nav": {
+      "backOffice": "Back-office",
+      "daily": "Day to day",
+      "setup": "Setup",
+      "reservations": "Reservations",
+      "orders": "Orders",
+      "properties": "Properties",
+      "providers": "Providers",
+      "stats": "Statistics",
+      "logout": "Sign out",
+      "openMenu": "Open the menu",
+      "dashboard": "Today",
+      "team": "Team",
+      "questions": "Questions"
+    },
+    "reservations": {
+      "title": "Reservations",
+      "description": "Each reservation has its guidebook link, to send to the guest before the stay.",
+      "noProperty": "Add a property first.",
+      "empty": {
+        "upcoming": "No upcoming stay",
+        "past": "No past stay",
+        "cancelled": "No cancelled reservation"
+      },
+      "regenerate": "New link",
+      "regenerateConfirm": "The old link will stop working at once. Remember to send the new one to the guest.",
+      "columns": {
+        "reference": "Ref.",
+        "guest": "Guest",
+        "property": "Property",
+        "stay": "Stay",
+        "link": "Guidebook link",
+        "status": "Status"
+      },
+      "form": {
+        "property": "Property",
+        "reference": "Reference",
+        "guestName": "Guest name",
+        "guestNamePlaceholder": "First Last",
+        "guestEmail": "Guest email (optional)",
+        "arrival": "Arrival",
+        "departure": "Departure",
+        "guestCount": "Number of guests (optional)",
+        "language": "Guidebook language",
+        "timesHint": "Arrival and departure at the property's standard times, Paris time.",
+        "submit": "Create and get the link",
+        "created": "Reservation {reference} created",
+        "link": "the guidebook link",
+        "saving": "Saving…",
+        "save": "Save",
+        "saved": "Changes saved.",
+        "createdBody": "Copy the link and send it to the guest with the welcome email.",
+        "createAnother": "Create another reservation",
+        "openReservation": "View the reservation"
+      },
+      "new": "New reservation",
+      "newDescription": "The guidebook link is created at once, ready to paste into the welcome email.",
+      "filter": "Filter reservations",
+      "filters": {
+        "upcoming": "Upcoming and current",
+        "past": "Past",
+        "cancelled": "Cancelled"
+      },
+      "emptyBody": "Create a reservation to get the guest's guidebook link.",
+      "addProperty": "Add a property",
+      "open": "Open reservation {reference}",
+      "regenerateTitle": "Replace the guidebook link?",
+      "restore": "Restore the reservation",
+      "cancel": "Cancel the reservation",
+      "cancelTitle": "Cancel this reservation?",
+      "cancelConfirm": "The guidebook link will stop working at once. You can restore the reservation later.",
+      "details": "Guest and stay",
+      "ordersTitle": "Extras ordered",
+      "noOrders": "No extra ordered for this stay.",
+      "guestLinkTitle": "Guidebook link",
+      "linkClosed": "The reservation is cancelled: the link no longer works.",
+      "openGuidebook": "Open",
+      "timelineTitle": "Stay timeline",
+      "timeline": {
+        "arrival": "Planned arrival",
+        "checkedIn": "Arrival confirmed by the guest",
+        "departure": "Planned departure",
+        "checkedOut": "Departure confirmed by the guest",
+        "notYet": "Not yet"
+      },
+      "cancelledTitle": "Reservation cancelled",
+      "cancelSection": "Cancellation",
+      "restoreHint": "Restoring the reservation reopens the same guidebook link.",
+      "cancelHint": "The guest will no longer be able to open their guidebook."
+    },
+    "orders": {
+      "title": "Orders",
+      "description": "Extras paid by guests, soonest first.",
+      "filter": "Filter orders",
+      "filters": {
+        "paid": "To deliver",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      },
+      "empty": {
+        "paid": "Nothing to deliver yet",
+        "delivered": "No order delivered yet",
+        "cancelled": "No cancelled order"
+      },
+      "markDelivered": "Mark as delivered",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "cancelTitle": "Cancel order #{number}?",
+      "cancelConfirm": "The order will not be delivered. Refund it from the Stripe dashboard.",
+      "paidAt": "Paid on {date}",
+      "noProvider": "No provider",
+      "line": {
+        "people": "{count, plural, one {# person} other {# people}}",
+        "roundTrip": "return trip",
+        "units": "{count, plural, one {# bike} other {# bikes}}",
+        "days": "{count, plural, one {# day} other {# days}}"
+      }
+    },
+    "stats": {
+      "title": "Statistics",
+      "description": "Paid extras, all time.",
+      "revenue": "Extras revenue",
+      "orders": "Paid orders",
+      "topExtras": "Best-selling extras",
+      "empty": "No sales yet.",
+      "columns": {
+        "extra": "Extra",
+        "sold": "Sold",
+        "revenue": "Revenue"
+      }
+    },
+    "providers": {
+      "title": "Providers",
+      "description": "Partners who deliver the extras, and cleaning.",
+      "empty": "No providers.",
+      "noContact": "Contact details missing",
+      "columns": {
+        "name": "Name",
+        "role": "Role",
+        "contact": "Contact",
+        "extras": "Extras"
+      },
+      "roles": {
+        "transport": "Transport",
+        "bikes": "Bikes",
+        "catering": "Caterer",
+        "bakery": "Bakery",
+        "cleaning": "Cleaning"
+      },
+      "new": "New provider",
+      "emptyBody": "Add the partners who deliver extras, to know who to call for each order.",
+      "edit": "Edit",
+      "phone": "Phone",
+      "email": "Email",
+      "delete": "Delete",
+      "deleteTitle": "Delete this provider?",
+      "deleteConfirm": "Their extras stay on sale, with no provider assigned.",
+      "saving": "Saving…",
+      "save": "Save"
+    },
+    "properties": {
+      "title": "Properties",
+      "description": "Details, guidebook and extras of each property.",
+      "times": "Check-in {checkIn}, check-out {checkOut}",
+      "preview": "View as the guest",
+      "noReservation": "Create a reservation to preview the guidebook",
+      "new": "New property",
+      "newDescription": "The guidebook starts empty: you fill it in at the next step.",
+      "empty": "No property",
+      "emptyBody": "Add a property to create its guidebook and reservations.",
+      "extraCount": "{count, plural, =0 {No extras} one {# extra} other {# extras}}",
+      "reservationCount": "{count, plural, =0 {No reservations} one {# reservation} other {# reservations}}",
+      "sections": "Property sections",
+      "tabs": {
+        "info": "Details",
+        "guidebook": "Guidebook",
+        "extras": "Extras and prices"
+      },
+      "extrasHint": "Hidden extras no longer appear in the guidebook; past orders are kept.",
+      "newExtra": "New extra",
+      "noExtras": "No extras",
+      "noExtrasBody": "Offer paid services: early check-in, breakfast, transfer…",
+      "noProvider": "No provider",
+      "editExtra": "Edit {name}",
+      "form": {
+        "general": "Property",
+        "name": "Name",
+        "slug": "Identifier",
+        "slugHint": "Lowercase letters, digits and dashes.",
+        "address": "Address",
+        "checkIn": "Check-in from",
+        "checkOut": "Check-out before",
+        "access": "Access",
+        "accessHint": "Shown to the guest only from the day before arrival until the day of departure.",
+        "doorCode": "Door code",
+        "wifiNetwork": "Wifi network",
+        "wifiPassword": "Wifi password",
+        "timesHint": "New times apply to reservations created afterwards.",
+        "saved": "Changes saved.",
+        "saving": "Saving…",
+        "save": "Save",
+        "create": "Create and fill in the guidebook"
+      }
+    },
+    "dashboard": {
+      "title": "Today",
+      "arrivals": "Arrivals",
+      "departures": "Departures",
+      "inHouse": "Staying",
+      "toDeliver": "To deliver",
+      "arrivalsToday": "Arriving today",
+      "departuresToday": "Leaving today",
+      "nobody": "Nobody today.",
+      "deliveries": "Deliveries today and tomorrow",
+      "allOrders": "All orders",
+      "noDeliveries": "Nothing to deliver today or tomorrow",
+      "noDeliveriesBody": "Extras paid by guests will show up here, with the provider to call.",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "noProvider": "No provider"
+    },
+    "phases": {
+      "upcoming": "Upcoming",
+      "dayBeforeArrival": "Arrives tomorrow",
+      "arrivalDay": "Arrives today",
+      "checkedIn": "Checked in",
+      "duringStay": "Staying",
+      "dayBeforeDeparture": "Leaves tomorrow",
+      "departureDay": "Leaves today",
+      "ended": "Ended",
+      "cancelled": "Cancelled"
+    },
+    "orderStatus": {
+      "pendingPayment": "Awaiting payment",
+      "paid": "To deliver",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "guidebook": {
+      "welcome": "Welcome",
+      "welcomeText": "Welcome message",
+      "arrivalSteps": "Arrival steps",
+      "arrivalStepsHint": "On arrival day, the guest follows them one at a time. The door code shows at step 2.",
+      "addStep": "Add a step",
+      "step": "Step {number}",
+      "routes": "Getting here",
+      "addRoute": "Add a route",
+      "route": "Route {number}",
+      "routeFrom": "From",
+      "routeDirections": "Directions",
+      "routeDuration": "Duration",
+      "parking": "Parking",
+      "equipment": "Equipment",
+      "addEquipment": "Add equipment",
+      "item": "Item {number}",
+      "equipmentName": "Name",
+      "equipmentInstructions": "Instructions",
+      "warnings": "Things to know",
+      "warningsHint": "Highlighted as soon as the guest arrives.",
+      "addWarning": "Add a thing to know",
+      "warning": "Thing to know",
+      "rules": "House rules",
+      "rule": {
+        "pets": "Pets allowed",
+        "smoking": "Smoking allowed",
+        "parties": "Parties allowed"
+      },
+      "quietFrom": "Quiet from",
+      "quietTo": "until",
+      "checklist": "Departure checklist",
+      "checklistHint": "The guest ticks each item before confirming their departure.",
+      "addChecklistItem": "Add an item",
+      "checklistItem": "Item to check",
+      "places": "Neighbourhood",
+      "addPlace": "Add a place",
+      "placeCategory": "Category",
+      "category": {
+        "eat": "Eat",
+        "drink": "Drinks",
+        "see": "Sights",
+        "around": "Nearby",
+        "practical": "Practical"
+      },
+      "placeName": "Name",
+      "placeDescription": "Description",
+      "placeAddress": "Address",
+      "placeWalk": "Minutes on foot",
+      "contacts": "Contacts",
+      "conciergePhone": "Concierge phone",
+      "conciergeEmail": "Concierge email",
+      "openingHours": "Opening hours",
+      "saving": "Saving…",
+      "saved": "Guidebook saved. Guests already see the new version.",
+      "unsaved": "Unsaved changes",
+      "upToDate": "Guidebook up to date",
+      "discard": "Discard changes",
+      "save": "Save the guidebook",
+      "sectionsLabel": "Guidebook sections",
+      "sectionInvalid": "Has an error",
+      "sections": {
+        "welcome": "Welcome & photos",
+        "arrival": "Arrival",
+        "accommodation": "Accommodation",
+        "rules": "Rules & departure",
+        "places": "Neighbourhood",
+        "contacts": "Contacts"
+      },
+      "sectionHints": {
+        "welcome": "The first thing guests see when they open their guidebook.",
+        "arrival": "The step-by-step guide for arrival day, and how to get there.",
+        "accommodation": "How-tos and things to watch, shown from check-in.",
+        "rules": "House rules and the checklist to tick before leaving.",
+        "places": "Your favourite places nearby, by category.",
+        "contacts": "How to reach the concierge. Emergency numbers are added automatically."
+      },
+      "photos": "Photos of the property",
+      "photosHint": "The first one is the cover of the guidebook home. The others show as a gallery.",
+      "stepPhoto": "Photo for step {number}",
+      "equipmentHint": "A photo of the appliance makes it much easier to recognise.",
+      "equipmentPhoto": "Photo of the appliance",
+      "placesHint": "Click a place to edit it.",
+      "placePhoto": "Photo of the place"
+    },
+    "extras": {
+      "new": "New extra",
+      "general": "Presentation",
+      "kind": "Type",
+      "kinds": {
+        "earlyCheckIn": "Early check-in",
+        "lateCheckOut": "Late check-out",
+        "breakfast": "Breakfast",
+        "transfer": "Transfer",
+        "bikeRental": "Bike rental",
+        "dinner": "Dinner",
+        "bundle": "Bundle"
+      },
+      "slug": "Identifier",
+      "slugHint": "The extra's address in the guidebook. Lowercase letters, digits and dashes.",
+      "name": "Name",
+      "description": "Description",
+      "includes": "Bundle contents",
+      "pricing": "Price",
+      "pricingHint": "Prices are recomputed by the server for every order.",
+      "pricingMode": "Pricing mode",
+      "modes": {
+        "flat": "Fixed price",
+        "perUnitPerDay": "Per unit and per day",
+        "items": "Items one by one",
+        "optionPerPerson": "Menu per person",
+        "route": "Trip (return = ×2)"
+      },
+      "price": "Price",
+      "pricePerUnitPerDay": "Price per unit and per day",
+      "pricePerPerson": "Price per person",
+      "pricePerTrip": "Price of the trip",
+      "addOption": "Add an option",
+      "option": "Option {number}",
+      "optionName": "Option name",
+      "deadline": "Booking deadline",
+      "deadlineHint": "After this deadline, the extra is no longer offered to the guest.",
+      "deadlineType": "Rule",
+      "deadlineTypes": {
+        "dayBefore": "Days before, at a set time",
+        "hoursBefore": "Hours before"
+      },
+      "anchor": "Before",
+      "anchors": {
+        "arrival": "arrival",
+        "departure": "departure",
+        "service": "the day of the service"
+      },
+      "daysBefore": "Days before",
+      "at": "At",
+      "hours": "Hours before",
+      "operations": "Operations",
+      "provider": "Provider",
+      "noProvider": "None",
+      "position": "Display order",
+      "positionHint": "Smallest first.",
+      "active": "Shown in the guidebook",
+      "saving": "Saving…",
+      "save": "Save the extra",
+      "pricesApplyToNewOrders": "New prices apply to the next orders.",
+      "toggleActive": "Show {name} in the guidebook",
+      "toggleFailed": "Failed, try again",
+      "visible": "Shown",
+      "hidden": "Hidden",
+      "photo": "Photo of the extra"
+    },
+    "team": {
+      "title": "Team",
+      "description": "The people who can access the back-office.",
+      "you": "You",
+      "since": "since {date}",
+      "addTitle": "Add a member",
+      "name": "Name",
+      "email": "Email",
+      "password": "Temporary password",
+      "passwordHint": "At least {count} characters. Share it in person; they can change it.",
+      "added": "Access created for {email}.",
+      "add": "Give access",
+      "remove": "Remove access",
+      "removeTitle": "Remove access for {email}?",
+      "removeConfirm": "This person will no longer be able to sign in to the back-office.",
+      "passwordTitle": "My password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "passwordChanged": "Password changed.",
+      "changePassword": "Change password"
+    },
+    "images": {
+      "addShort": "Add",
+      "dropHint": "Drop a photo here or click to choose",
+      "dropManyHint": "Drop photos here or click to choose",
+      "uploading": "Uploading…",
+      "replaceShort": "Replace",
+      "remove": "Remove: {label}",
+      "removeShort": "Remove",
+      "cover": "Cover",
+      "altFr": "Description (FR)",
+      "altEn": "Description (EN)",
+      "altFrLabel": "French description of photo {number}",
+      "altEnLabel": "English description of photo {number}",
+      "moveBefore": "Move photo {number} earlier",
+      "moveAfter": "Move photo {number} later",
+      "removePhoto": "Remove photo {number}",
+      "galleryHint": "Up to {max} photos. JPEG, PNG, WebP or AVIF, 15 MB at most; they are resized automatically.",
+      "errors": {
+        "IMAGE_TOO_LARGE": "Photo too large: 15 MB at most.",
+        "IMAGE_TYPE": "Unsupported format: use JPEG, PNG, WebP or AVIF.",
+        "IMAGE_UNREADABLE": "This file could not be read as an image.",
+        "UPLOAD_FAILED": "Upload failed. Check the connection and try again."
+      }
+    },
+    "assistant": {
+      "title": "Assistant questions",
+      "description": "What guests ask the guidebook assistant. Conversations are deleted {days} days after departure.",
+      "filter": "Filter questions",
+      "filters": {
+        "notInGuidebook": "To follow up",
+        "all": "All"
+      },
+      "empty": {
+        "notInGuidebook": "No unanswered question",
+        "all": "No question yet"
+      },
+      "emptyBody": "When the assistant cannot find the answer in the guidebook, the question shows up here: complete the guidebook or call the guest.",
+      "outcome": {
+        "answered": "Answered",
+        "notInGuidebook": "Not in guidebook",
+        "offTopic": "Off topic"
+      },
+      "reservationTitle": "Assistant questions",
+      "reservationEmpty": "The guest has not asked the assistant anything yet."
+    }
+  }
+}

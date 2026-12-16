@@ -1,0 +1,219 @@
+@import "tailwindcss";
+/* Inter, self-hosted (no request to Google): very legible at small sizes on a phone,
+   tabular figures for codes and prices, complete French accents. */
+@import "@fontsource-variable/inter";
+
+/* daisyUI with one custom light theme, taken from the design mockups:
+   neutral greys, one wine-red accent for the key action of each screen. */
+@plugin "daisyui" {
+  themes: guestadam --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "guestadam";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f7f7f9;
+  --color-base-300: #e7e7ec;
+  --color-base-content: #1f2328;
+  --color-primary: #7a1f3d;
+  --color-primary-content: #ffffff;
+  --color-secondary: #3d434b;
+  --color-secondary-content: #ffffff;
+  --color-accent: #7a1f3d;
+  --color-accent-content: #ffffff;
+  --color-neutral: #1f2328;
+  --color-neutral-content: #ffffff;
+  --color-info: #1d3a66;
+  --color-info-content: #ffffff;
+  --color-success: #1f6b45;
+  --color-success-content: #ffffff;
+  --color-warning: #8a5a00;
+  --color-warning-content: #ffffff;
+  --color-error: #a12626;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  /* Buttons and inputs 44px high (10 × 0.275rem): the minimum comfortable tap target on a phone. */
+  --size-field: 0.275rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Secondary text that still passes WCAG AA on white and base-200 (6.2:1). */
+  --color-muted: #5b616b;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* A heading focused after a navigation (see FocusOnNavigate) is a reading position, not a control. */
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/*
+ * daisyUI draws secondary text (inactive tabs, table headers, stat titles, field hints)
+ * as half-transparent text, which falls under the 4.5:1 WCAG AA contrast. Same look,
+ * the muted colour instead.
+ */
+.tab:not(.tab-active, :hover),
+.table :where(thead, tfoot),
+.stat-title,
+.stat-desc,
+.label {
+  color: var(--color-muted);
+}
+
+/* Soft shadow tinted with the base text colour, never a hard grey: lifts key cards without weight. */
+@utility shadow-soft {
+  box-shadow:
+    0 1px 2px rgb(31 35 40 / 0.04),
+    0 8px 24px -12px rgb(31 35 40 / 0.14);
+}
+
+/* Large codes and passwords: monospace digits that do not shift, wide spacing to read them at the door. */
+@utility font-code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+}
+
+/* Success moments (keys in hand, payment confirmed, departure done): a short pop, skipped if the visitor prefers less motion. */
+@keyframes success-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@utility animate-success-pop {
+  animation: success-pop 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-success-pop {
+    animation: none;
+  }
+}
+
+/*
+ * Page transitions (guest guidebook), with React's <ViewTransition> and the browser's
+ * View Transitions API. See GuestMain for which navigation gets which class:
+ * - nav-forward / nav-back: deeper in the book or back towards the home screen, a short
+ *   slide in the reading direction;
+ * - page: any other link, a quick fade with a small rise;
+ * - morph: a photo that is on both pages (an extra's card and its page) moves into place.
+ * The header, the tab bar and the question button stay put above the moving content.
+ * Browsers without the API simply swap the page, as before.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.nav-forward) {
+  --slide-offset: -48px;
+  animation:
+    140ms ease-in both page-fade reverse,
+    320ms ease-in-out both page-slide-x reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 48px;
+  animation:
+    200ms ease-out 120ms both page-fade,
+    320ms ease-in-out both page-slide-x;
+}
+::view-transition-old(.nav-back) {
+  --slide-offset: 48px;
+  animation:
+    140ms ease-in both page-fade reverse,
+    320ms ease-in-out both page-slide-x reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -48px;
+  animation:
+    200ms ease-out 120ms both page-fade,
+    320ms ease-in-out both page-slide-x;
+}
+
+::view-transition-old(.page) {
+  animation: 120ms ease-in both page-fade reverse;
+}
+::view-transition-new(.page) {
+  animation:
+    200ms ease-out 100ms both page-fade,
+    300ms ease-out both page-rise;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-group(guest-header),
+::view-transition-group(guest-dock),
+::view-transition-group(guest-ask) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(guest-header),
+::view-transition-old(guest-dock),
+::view-transition-old(guest-ask) {
+  display: none;
+}
+::view-transition-new(guest-header),
+::view-transition-new(guest-dock),
+::view-transition-new(guest-ask) {
+  animation: none;
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes page-slide-x {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+@keyframes page-rise {
+  from {
+    translate: 0 8px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
