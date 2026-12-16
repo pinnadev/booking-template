@@ -292,7 +292,7 @@
       "status": {
         "pendingPayment": "En attente de paiement",
         "paid": "Confirmée",
-        "delivered": "Livrée",
+        "delivered": "Terminée",
         "cancelled": "Annulée"
       },
       "paidTitle": "C’est réservé !",
@@ -431,20 +431,20 @@
       "description": "Extras payés par les voyageurs, du plus proche au plus lointain.",
       "filter": "Filtrer les commandes",
       "filters": {
-        "paid": "À livrer",
-        "delivered": "Livrées",
+        "paid": "À faire",
+        "delivered": "Terminées",
         "cancelled": "Annulées"
       },
       "empty": {
-        "paid": "Rien à livrer pour l’instant",
-        "delivered": "Aucune commande livrée pour l’instant",
+        "paid": "Rien à faire pour l’instant",
+        "delivered": "Aucune commande terminée pour l’instant",
         "cancelled": "Aucune commande annulée"
       },
-      "markDelivered": "Marquer comme livrée",
+      "markDelivered": "Marquer comme terminée",
       "saving": "Enregistrement…",
       "cancel": "Annuler",
       "cancelTitle": "Annuler la commande #{number} ?",
-      "cancelConfirm": "La commande ne sera pas livrée. Le remboursement se fait dans le tableau de bord Stripe.",
+      "cancelConfirm": "La commande ne sera pas assurée. Le remboursement se fait dans le tableau de bord Stripe.",
       "paidAt": "Payée le {date}",
       "noProvider": "Sans prestataire",
       "line": {
@@ -486,7 +486,7 @@
         "cleaning": "Ménage"
       },
       "new": "Nouveau prestataire",
-      "emptyBody": "Ajoutez les partenaires qui livrent les extras pour savoir qui prévenir à chaque commande.",
+      "emptyBody": "Ajoutez les partenaires qui assurent les extras pour savoir qui prévenir à chaque commande.",
       "edit": "Modifier",
       "phone": "Téléphone",
       "email": "E-mail",
@@ -557,13 +557,13 @@
       "arrivals": "Arrivées",
       "departures": "Départs",
       "inHouse": "En séjour",
-      "toDeliver": "À livrer",
+      "toDeliver": "À faire",
       "arrivalsToday": "Arrivées du jour",
       "departuresToday": "Départs du jour",
       "nobody": "Personne aujourd’hui.",
-      "deliveries": "Livraisons d’aujourd’hui et de demain",
+      "deliveries": "Extras d’aujourd’hui et de demain",
       "allOrders": "Toutes les commandes",
-      "noDeliveries": "Rien à livrer aujourd’hui ni demain",
+      "noDeliveries": "Aucun extra prévu aujourd’hui ni demain",
       "noDeliveriesBody": "Les extras payés par les voyageurs apparaîtront ici, avec le prestataire à prévenir.",
       "today": "Aujourd’hui",
       "tomorrow": "Demain",
@@ -582,8 +582,8 @@
     },
     "orderStatus": {
       "pendingPayment": "En attente de paiement",
-      "paid": "À livrer",
-      "delivered": "Livrée",
+      "paid": "À faire",
+      "delivered": "Terminée",
       "cancelled": "Annulée"
     },
     "guidebook": {
@@ -808,7 +808,7 @@
       "title": "Nouvelle commande n° {number}",
       "open": "Voir les commandes",
       "dismiss": "Fermer",
-      "toDeliver": "{count, plural, one {# commande à livrer} other {# commandes à livrer}}"
+      "toDeliver": "{count, plural, one {# commande à faire} other {# commandes à faire}}"
     }
   }
 }

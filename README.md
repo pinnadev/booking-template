@@ -3,7 +3,7 @@
 Livret d’accueil en ligne, back-office et assistant pour la conciergerie Guest Adam (Bordeaux).
 
 - **Livret voyageur** (`/fr/g/<lien>`) : s’ouvre avec un lien, sans compte, pensé pour le téléphone. L’accueil change selon le moment du séjour (veille, jour d’arrivée, check-in fait, séjour, veille du départ, jour du départ, séjour terminé).
-- **Back-office** (`/fr/admin`) : tableau du jour (arrivées, départs, extras à livrer), réservations (création, modification, annulation, lien voyageur), logements avec éditeur complet du livret, extras et prix, prestataires, commandes, statistiques, équipe (comptes admin).
+- **Back-office** (`/fr/admin`) : tableau du jour (arrivées, départs, extras à faire), réservations (création, modification, annulation, lien voyageur), logements avec éditeur complet du livret, extras et prix, prestataires, commandes, statistiques, équipe (comptes admin).
 - **Assistant « Une question ? »** : répond à partir du livret du voyageur (OpenAI).
 - **Extras payants** : panier, ou réservation directe depuis l’accueil, paiement Stripe (mode test).
 

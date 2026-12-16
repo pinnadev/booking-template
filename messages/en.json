@@ -292,7 +292,7 @@
       "status": {
         "pendingPayment": "Waiting for payment",
         "paid": "Confirmed",
-        "delivered": "Delivered",
+        "delivered": "Done",
         "cancelled": "Cancelled"
       },
       "paidTitle": "You’re booked!",
@@ -431,20 +431,20 @@
       "description": "Extras paid by guests, soonest first.",
       "filter": "Filter orders",
       "filters": {
-        "paid": "To deliver",
-        "delivered": "Delivered",
+        "paid": "To do",
+        "delivered": "Done",
         "cancelled": "Cancelled"
       },
       "empty": {
-        "paid": "Nothing to deliver yet",
-        "delivered": "No order delivered yet",
+        "paid": "Nothing to do yet",
+        "delivered": "No order done yet",
         "cancelled": "No cancelled order"
       },
-      "markDelivered": "Mark as delivered",
+      "markDelivered": "Mark as done",
       "saving": "Saving…",
       "cancel": "Cancel",
       "cancelTitle": "Cancel order #{number}?",
-      "cancelConfirm": "The order will not be delivered. Refund it from the Stripe dashboard.",
+      "cancelConfirm": "The order will not be carried out. Refund it from the Stripe dashboard.",
       "paidAt": "Paid on {date}",
       "noProvider": "No provider",
       "line": {
@@ -486,7 +486,7 @@
         "cleaning": "Cleaning"
       },
       "new": "New provider",
-      "emptyBody": "Add the partners who deliver extras, to know who to call for each order.",
+      "emptyBody": "Add the partners who provide extras, to know who to call for each order.",
       "edit": "Edit",
       "phone": "Phone",
       "email": "Email",
@@ -557,13 +557,13 @@
       "arrivals": "Arrivals",
       "departures": "Departures",
       "inHouse": "Staying",
-      "toDeliver": "To deliver",
+      "toDeliver": "To do",
       "arrivalsToday": "Arriving today",
       "departuresToday": "Leaving today",
       "nobody": "Nobody today.",
-      "deliveries": "Deliveries today and tomorrow",
+      "deliveries": "Extras today and tomorrow",
       "allOrders": "All orders",
-      "noDeliveries": "Nothing to deliver today or tomorrow",
+      "noDeliveries": "No extras planned today or tomorrow",
       "noDeliveriesBody": "Extras paid by guests will show up here, with the provider to call.",
       "today": "Today",
       "tomorrow": "Tomorrow",
@@ -582,8 +582,8 @@
     },
     "orderStatus": {
       "pendingPayment": "Awaiting payment",
-      "paid": "To deliver",
-      "delivered": "Delivered",
+      "paid": "To do",
+      "delivered": "Done",
       "cancelled": "Cancelled"
     },
     "guidebook": {
@@ -808,7 +808,7 @@
       "title": "New order #{number}",
       "open": "See orders",
       "dismiss": "Dismiss",
-      "toDeliver": "{count, plural, one {# order to deliver} other {# orders to deliver}}"
+      "toDeliver": "{count, plural, one {# order to do} other {# orders to do}}"
     }
   }
 }
