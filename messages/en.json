@@ -76,7 +76,10 @@
     "access": {
       "wifi": "Wifi",
       "network": "Network",
-      "password": "Password"
+      "password": "Password",
+      "qrLabel": "QR code to join the {network} wifi",
+      "qrOtherDevice": "QR code for another device",
+      "qrHint": "Scan with the phone camera to connect."
     },
     "home": {
       "prepareArrival": "Prepare my arrival",

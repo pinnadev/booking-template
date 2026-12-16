@@ -1,9 +1,11 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import QRCode from "qrcode";
 import { ViewTransition, type ReactNode } from "react";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { EXTRA_KINDS, startingPrice, type ExtraKind } from "@/domain/extras";
 import { localize, type Locale } from "@/domain/localized";
+import { wifiQrPayload } from "@/domain/wifi";
 import { Link } from "@/i18n/navigation";
 import type { GuestView } from "@/server/services/guest";
 import { GUIDEBOOK_CHAPTERS } from "./chapters";
@@ -184,25 +186,62 @@ export async function StayDates({ view }: { view: GuestView }) {
   );
 }
 
-/** Wifi, large, for the first minutes in the apartment. */
+/**
+ * Wifi, large, for the first minutes in the apartment, with a QR code that joins the
+ * network when scanned with a phone camera. On a computer the code sits beside the
+ * password (scan it with the phone); on a phone, whose own camera cannot scan its
+ * screen, it is folded away, to connect another device (a laptop, a travel companion).
+ */
 export async function WifiCard({ access }: { access: NonNullable<GuestView["access"]> }) {
   const t = await getTranslations("guest.access");
+  const qr = await QRCode.toString(wifiQrPayload(access.wifiNetwork, access.wifiPassword), {
+    type: "svg",
+    errorCorrectionLevel: "M",
+    margin: 2,
+    color: { dark: "#000000", light: "#ffffff" },
+  });
+  const code = (
+    <span
+      role="img"
+      aria-label={t("qrLabel", { network: access.wifiNetwork })}
+      className="block size-44 overflow-hidden rounded-box bg-white [&>svg]:size-full"
+      // SVG built on the server by `qrcode` from the network name and password.
+      dangerouslySetInnerHTML={{ __html: qr }}
+    />
+  );
+
   return (
     <section className="card bg-neutral text-neutral-content shadow-soft">
-      <div className="card-body gap-4">
-        <h2 className="flex items-center gap-2 font-semibold">
-          <Icon name="wifi" />
-          {t("wifi")}
-        </h2>
-        <div className="flex flex-col gap-1">
-          <p className="text-xs opacity-70">{t("network")}</p>
-          <p className="font-semibold">{access.wifiNetwork}</p>
+      <div className="card-body gap-4 lg:flex-row lg:items-center lg:gap-8">
+        <div className="flex flex-1 flex-col gap-4">
+          <h2 className="flex items-center gap-2 font-semibold">
+            <Icon name="wifi" />
+            {t("wifi")}
+          </h2>
+          <div className="flex flex-col gap-1">
+            <p className="text-xs opacity-70">{t("network")}</p>
+            <p className="font-semibold">{access.wifiNetwork}</p>
+          </div>
+          <div className="flex flex-col gap-1">
+            <p className="text-xs opacity-70">{t("password")}</p>
+            <p className="font-code text-2xl font-semibold break-all">{access.wifiPassword}</p>
+          </div>
+          <CopyButton value={access.wifiPassword} label={t("password")} className="btn w-full" />
+          <details className="group lg:hidden">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 text-sm opacity-80">
+              {t("qrOtherDevice")}
+              <Icon name="chevronRight" className="size-4 rotate-90 transition-transform group-open:-rotate-90" />
+            </summary>
+            <div className="flex flex-col items-center gap-2 pt-3">
+              {code}
+              <p className="text-center text-xs opacity-70">{t("qrHint")}</p>
+            </div>
+          </details>
         </div>
-        <div className="flex flex-col gap-1">
-          <p className="text-xs opacity-70">{t("password")}</p>
-          <p className="font-code text-2xl font-semibold break-all">{access.wifiPassword}</p>
+        <div className="hidden flex-col items-center gap-2 lg:flex">
+          {code}
+          <p className="max-w-44 text-center text-xs opacity-70">{t("qrHint")}</p>
         </div>
-        <CopyButton value={access.wifiPassword} label={t("password")} className="btn w-full" />
       </div>
     </section>
   );
