@@ -162,6 +162,7 @@ Photos possibles : galerie du logement (la première est la couverture de l’ac
 1. Mettre une clé `sk_test_…` dans `STRIPE_SECRET_KEY`.
 2. En local : `stripe listen --forward-to localhost:3000/api/stripe/webhook` et copier le secret affiché dans `STRIPE_WEBHOOK_SECRET`.
 3. Carte de test : `4242 4242 4242 4242`.
+4. En ligne : déclarer l’endpoint en **https** (`https://<domaine>/api/stripe/webhook`). Stripe ne suit pas les redirections : une adresse en `http://` reçoit le 301 de Plesk vers HTTPS et chaque événement échoue.
 
 ## Assistant OpenAI
 
@@ -186,8 +187,8 @@ L’application est un serveur Node.js (pas un site statique), avec une base SQL
 1. Dans Plesk, activer l’extension **Node.js** sur le domaine, Node 22 ou plus.
 2. Déposer le code (Git ou envoi de fichiers), puis `npm ci` et `npm run build`.
 3. Démarrage : `npm start` (ou fichier de démarrage `node_modules/next/dist/bin/next`, argument `start`), mode production.
-4. Variables d’environnement dans Plesk : celles du tableau ci-dessus, avec `APP_URL=https://<domaine>`, et des chemins **hors du dossier déployé** pour ce qui doit survivre à une mise à jour, par exemple `DATABASE_URL=file:/var/www/vhosts/<domaine>/private/guestadam.db` et `UPLOAD_DIR=/var/www/vhosts/<domaine>/private/uploads`.
-5. Première installation : `npm run db:push` puis `npm run db:seed`, ou seulement `npm run admin:create -- --email … --name …` pour partir d’une base vide.
+4. Variables d’environnement : le plus simple est un fichier `.env` à la racine de l’application sur le serveur (copie de `.env.example`, droits `600`). Il est lu par l’application **et** par les commandes `npm run db:*` / `admin:create`, alors que les variables saisies dans l’écran Node.js de Plesk ne sont pas toujours transmises aux commandes lancées depuis Plesk. Mettre `APP_URL=https://<domaine>` et des chemins **hors du dossier déployé** pour ce qui doit survivre à une mise à jour, par exemple `DATABASE_URL=file:/var/www/vhosts/<domaine>/private/guestadam.db` et `UPLOAD_DIR=/var/www/vhosts/<domaine>/private/uploads` (les dossiers sont créés au besoin).
+5. Première installation : `npm run db:setup` (crée les tables puis charge les données de démo et le compte de `ADMIN_EMAIL` / `ADMIN_PASSWORD`), ou `npm run db:push` puis `npm run admin:create -- --email … --name …` pour partir d’une base vide.
 6. Déclarer `https://<domaine>/api/stripe/webhook` dans Stripe.
 
 À sauvegarder régulièrement : le fichier de base et le dossier `UPLOAD_DIR`.
