@@ -17,7 +17,12 @@ export default async function GuestLayout({ children, params }: LayoutProps<"/[l
   return (
     <ClientMessages namespaces={["app", "common", "guest"]}>
       <GuestProvider token={token}>
-        <GuestShell basePath={`/g/${token}`} propertyName={view.property.name} assistantHistory={assistantHistory}>
+        <GuestShell
+          basePath={`/g/${token}`}
+          propertyName={view.property.name}
+          layout={view.property.guestLayout}
+          assistantHistory={assistantHistory}
+        >
           {children}
         </GuestShell>
       </GuestProvider>

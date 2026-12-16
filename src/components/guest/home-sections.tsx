@@ -16,15 +16,18 @@ import { SectionTitle } from "./page-title";
  * Top of the home screen. On a phone the cover photo starts at the very top of the
  * screen (no app bar above it), with the property name and the language switch
  * floating on it; swipe for the other photos. On a computer, a gallery: the cover
- * large, two more beside it. Without photos, a simple title row.
+ * large, two more beside it. Without photos, a simple title row. In the classic menu
+ * layout the top bar already shows the name and the language: nothing floats on the photo.
  */
 export async function CoverPhotos({ view }: { view: GuestView }) {
   const t = await getTranslations("guest.home");
   const locale = (await getLocale()) as Locale;
   const photos = view.property.guidebook.photos;
   const accommodation = `/g/${view.reservation.accessToken}/accommodation#photos`;
+  const topBar = view.property.guestLayout === "menu";
 
   if (photos.length === 0) {
+    if (topBar) return null;
     return (
       <div className="flex items-center justify-between gap-3 pt-2 lg:hidden">
         <span className="flex min-w-0 items-center gap-3">
@@ -59,14 +62,16 @@ export async function CoverPhotos({ view }: { view: GuestView }) {
             </li>
           ))}
         </ul>
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3">
-          <span className="pointer-events-auto flex min-w-0 items-center gap-2 rounded-full bg-base-100/90 px-4 py-1.5 shadow-soft backdrop-blur">
-            <span className="truncate text-sm font-semibold">{view.property.name}</span>
-          </span>
-          <span className="pointer-events-auto">
-            <LanguageSwitch variant="overlay" />
-          </span>
-        </div>
+        {!topBar && (
+          <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3">
+            <span className="pointer-events-auto flex min-w-0 items-center gap-2 rounded-full bg-base-100/90 px-4 py-1.5 shadow-soft backdrop-blur">
+              <span className="truncate text-sm font-semibold">{view.property.name}</span>
+            </span>
+            <span className="pointer-events-auto">
+              <LanguageSwitch variant="overlay" />
+            </span>
+          </div>
+        )}
         {photos.length > 1 && (
           <span className="absolute right-3 bottom-3 rounded-full bg-neutral/70 px-3 py-1 text-xs text-neutral-content">
             {t("photoCount", { count: photos.length })}

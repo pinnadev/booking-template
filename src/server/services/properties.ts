@@ -1,6 +1,7 @@
 import "server-only";
 import { count, desc, eq } from "drizzle-orm";
 import { z } from "zod";
+import { DEFAULT_GUEST_LAYOUT, GUEST_LAYOUTS } from "@/domain/guest-layout";
 import { ConflictError, NotFoundError } from "@/domain/errors";
 import { emptyGuidebook, guidebookSchema, type Guidebook } from "@/domain/guidebook";
 import { TIME_PATTERN } from "@/lib/time";
@@ -22,6 +23,7 @@ export const propertyInputSchema = z.object({
   wifiPassword: z.string().trim().min(1).max(80),
   checkInTime: z.string().regex(TIME_PATTERN),
   checkOutTime: z.string().regex(TIME_PATTERN),
+  guestLayout: z.enum(GUEST_LAYOUTS).default(DEFAULT_GUEST_LAYOUT),
 });
 export type PropertyInput = z.input<typeof propertyInputSchema>;
 

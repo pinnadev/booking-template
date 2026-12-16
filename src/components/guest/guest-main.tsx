@@ -22,11 +22,14 @@ export function GuestMain({
   chapters,
   homeLabel,
   nextLabel,
+  backLink,
   children,
 }: {
   chapters: ChapterLink[];
   homeLabel: string;
   nextLabel: string;
+  /** "‹ Home" above a chapter on a computer, where there is no menu to go back with. */
+  backLink: boolean;
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -43,7 +46,7 @@ export function GuestMain({
       <FocusOnNavigate />
       <ViewTransition key={pathname} enter={PAGE_TRANSITION} exit={PAGE_TRANSITION} default="none">
         <div>
-          {index >= 0 && (
+          {backLink && index >= 0 && (
             <Link
               href={basePath}
               transitionTypes={NAV_BACK}

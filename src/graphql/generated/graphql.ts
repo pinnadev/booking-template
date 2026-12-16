@@ -37,6 +37,10 @@ export type ExtraKind =
   | 'lateCheckOut'
   | 'transfer';
 
+export type GuestLayout =
+  | 'menu'
+  | 'story';
+
 export type Locale =
   | 'en'
   | 'fr';
@@ -76,6 +80,8 @@ export type PropertyInput = {
   /** HH:mm, Paris */
   checkOutTime: string;
   doorCode: string;
+  /** Navigation of the guidebook. Omitted: the layout of the brief (`menu`). */
+  guestLayout?: GuestLayout | null | undefined;
   name: string;
   slug: string;
   wifiNetwork: string;

@@ -122,6 +122,11 @@ Les erreurs suivent un seul chemin : un service lève une `DomainError` (`NOT_FO
 
 ### Interface voyageur
 
+Deux navigations, au choix pour chaque logement (fiche du logement, « Affichage du livret ») :
+
+- **Menu classique** (celle du brief, par défaut) : sur téléphone, barre du haut avec le panier et cinq onglets en bas ; sur ordinateur, menu à gauche avec tous les onglets et le panier.
+- **Livret à feuilleter** (proposition) : l’accueil sert de sommaire et chaque page mène à la suivante, comme un livret papier. Pas de barre du haut sur téléphone (le nombre d’extras s’affiche sur l’onglet Extras), pas de menu sur ordinateur ; le panier n’apparaît que s’il contient quelque chose. Plus proche de la lecture d’un livret d’accueil, moins de chrome autour du contenu.
+
 Elle suit quelques règles d’interface mobile, à garder pour les écrans à venir :
 
 - boutons et champs de 44 px de haut minimum, action principale en bas de l’écran (barre collante du total et du paiement) ;

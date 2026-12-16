@@ -537,7 +537,19 @@
         "saved": "Modifications enregistrées.",
         "saving": "Enregistrement…",
         "save": "Enregistrer",
-        "create": "Créer et remplir le livret"
+        "create": "Créer et remplir le livret",
+        "layout": {
+          "title": "Affichage du livret",
+          "hint": "Le voyageur voit le livret de ce logement avec cette navigation. Le contenu reste le même.",
+          "menu": {
+            "name": "Menu classique",
+            "description": "Sur téléphone, barre du haut avec le panier et onglets en bas. Sur ordinateur, menu à gauche avec tous les onglets et le panier."
+          },
+          "story": {
+            "name": "Livret à feuilleter",
+            "description": "L’accueil sert de sommaire et chaque page mène à la suivante, comme un livret papier. Plein écran sur ordinateur, sans menu ; le panier apparaît dès qu’il contient un extra."
+          }
+        }
       }
     },
     "dashboard": {

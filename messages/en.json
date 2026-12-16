@@ -537,7 +537,19 @@
         "saved": "Changes saved.",
         "saving": "Saving…",
         "save": "Save",
-        "create": "Create and fill in the guidebook"
+        "create": "Create and fill in the guidebook",
+        "layout": {
+          "title": "Guidebook layout",
+          "hint": "Guests see this property’s guidebook with this navigation. The content stays the same.",
+          "menu": {
+            "name": "Classic menu",
+            "description": "On a phone, a top bar with the cart and tabs at the bottom. On a computer, a menu on the left with every tab and the cart."
+          },
+          "story": {
+            "name": "Page-turner",
+            "description": "The home screen is the table of contents and each page leads to the next, like a printed guidebook. Full width on a computer, no menu; the cart shows once it holds an extra."
+          }
+        }
       }
     },
     "dashboard": {

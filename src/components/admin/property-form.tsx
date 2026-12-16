@@ -61,6 +61,7 @@ export function PropertyForm({ propertyId, initial }: { propertyId?: string; ini
       wifiPassword: text("wifiPassword"),
       checkInTime: text("checkInTime"),
       checkOutTime: text("checkOutTime"),
+      guestLayout: data.get("guestLayout") === "story" ? "story" : "menu",
     });
     if (!result) return;
     if (propertyId) setSaved(true);
@@ -141,6 +142,30 @@ export function PropertyForm({ propertyId, initial }: { propertyId?: string; ini
               autoComplete="off"
               defaultValue={initial?.wifiPassword}
             />
+          </fieldset>
+          <fieldset className="flex flex-col gap-3">
+            <legend className="mb-1 font-semibold">{t("layout.title")}</legend>
+            <p className="text-sm text-muted">{t("layout.hint")}</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {(["menu", "story"] as const).map((layout) => (
+                <label
+                  key={layout}
+                  className="flex cursor-pointer gap-3 rounded-box border border-base-300 p-4 transition-colors has-checked:border-primary has-checked:bg-primary/5"
+                >
+                  <input
+                    type="radio"
+                    name="guestLayout"
+                    value={layout}
+                    defaultChecked={(initial?.guestLayout ?? "menu") === layout}
+                    className="radio radio-primary radio-sm mt-0.5"
+                  />
+                  <span className="flex flex-col gap-1">
+                    <span className="font-semibold">{t(`layout.${layout}.name`)}</span>
+                    <span className="text-sm text-muted">{t(`layout.${layout}.description`)}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
           </fieldset>
           {propertyId && <p className="text-xs text-muted">{t("timesHint")}</p>}
           <ErrorMessage code={save.errorCode} />

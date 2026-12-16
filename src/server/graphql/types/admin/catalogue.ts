@@ -1,3 +1,4 @@
+import { GUEST_LAYOUTS } from "@/domain/guest-layout";
 import { PROVIDER_ROLES } from "@/domain/providers";
 import type { Property, Provider } from "@/server/db/schema";
 import { createExtra, setExtraActive, updateExtra } from "@/server/services/extras";
@@ -17,6 +18,8 @@ export function defineCatalogueTypes(builder: Builder, { ExtraKindEnum, ExtraRef
     }),
   });
 
+  const GuestLayoutEnum = builder.enumType("GuestLayout", { values: GUEST_LAYOUTS });
+
   const PropertyInput = builder.inputType("PropertyInput", {
     fields: (t) => ({
       slug: t.string({ required: true }),
@@ -27,6 +30,10 @@ export function defineCatalogueTypes(builder: Builder, { ExtraKindEnum, ExtraRef
       wifiPassword: t.string({ required: true }),
       checkInTime: t.string({ required: true, description: "HH:mm, Paris" }),
       checkOutTime: t.string({ required: true, description: "HH:mm, Paris" }),
+      guestLayout: t.field({
+        type: GuestLayoutEnum,
+        description: "Navigation of the guidebook. Omitted: the layout of the brief (`menu`).",
+      }),
     }),
   });
 
@@ -83,7 +90,7 @@ export function defineCatalogueTypes(builder: Builder, { ExtraKindEnum, ExtraRef
       args: { input: t.arg({ type: PropertyInput, required: true }) },
       resolve: (_, { input }, context) => {
         requireAdmin(context);
-        return createProperty(input);
+        return createProperty({ ...input, guestLayout: input.guestLayout ?? undefined });
       },
     }),
     updateProperty: t.field({
@@ -91,7 +98,7 @@ export function defineCatalogueTypes(builder: Builder, { ExtraKindEnum, ExtraRef
       args: { id: t.arg.id({ required: true }), input: t.arg({ type: PropertyInput, required: true }) },
       resolve: (_, { id, input }, context) => {
         requireAdmin(context);
-        return updateProperty(id, input);
+        return updateProperty(id, { ...input, guestLayout: input.guestLayout ?? undefined });
       },
     }),
     updateGuidebook: t.field({

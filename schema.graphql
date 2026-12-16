@@ -99,6 +99,11 @@ enum ExtraKind {
   transfer
 }
 
+enum GuestLayout {
+  menu
+  story
+}
+
 type GuestProperty {
   address: String!
   checkInTime: String!
@@ -265,6 +270,11 @@ input PropertyInput {
   """HH:mm, Paris"""
   checkOutTime: String!
   doorCode: String!
+
+  """
+  Navigation of the guidebook. Omitted: the layout of the brief (`menu`).
+  """
+  guestLayout: GuestLayout
   name: String!
   slug: String!
   wifiNetwork: String!

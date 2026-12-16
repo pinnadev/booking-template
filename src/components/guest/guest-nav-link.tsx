@@ -10,7 +10,7 @@ function isActive(pathname: string, basePath: string, segment: string) {
 }
 
 /**
- * Tab of the bottom bar that knows whether it is the current one. `order` is the
+ * Tab of the bottom bar (or entry of the side menu) that knows whether it is the current one. `order` is the
  * list of tabs: a tab to the right of the current one slides the page forward, one
  * to the left slides it back.
  */
@@ -19,12 +19,15 @@ export function GuestNavLink({
   segment,
   order,
   className = "",
+  activeClassName = "dock-active text-primary",
   children,
 }: {
   basePath: string;
   segment: string;
   order: string[];
   className?: string;
+  /** Classes of the current tab: the bottom bar's by default, `menu-active` in the side menu. */
+  activeClassName?: string;
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -39,7 +42,7 @@ export function GuestNavLink({
       href={href}
       aria-current={active ? "page" : undefined}
       transitionTypes={types}
-      className={`${className} ${active ? "dock-active text-primary" : ""}`}
+      className={`${className} ${active ? activeClassName : ""}`}
     >
       {children}
     </Link>

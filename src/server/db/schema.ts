@@ -2,6 +2,7 @@ import { relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 import type { Deadline, ExtraKind, Pricing } from "@/domain/extras";
 import type { Guidebook } from "@/domain/guidebook";
+import type { GuestLayout } from "@/domain/guest-layout";
 import type { Locale, Localized } from "@/domain/localized";
 import type { AssistantOutcome } from "@/domain/assistant";
 import type { ProviderRole } from "@/domain/providers";
@@ -28,6 +29,8 @@ export const properties = sqliteTable("properties", {
   checkInTime: text("check_in_time").notNull().default("16:00"),
   checkOutTime: text("check_out_time").notNull().default("11:00"),
   guidebook: text("guidebook", { mode: "json" }).$type<Guidebook>().notNull(),
+  /** Navigation of the guidebook (see `GUEST_LAYOUTS`). */
+  guestLayout: text("guest_layout").$type<GuestLayout>().notNull().default("menu"),
   createdAt: createdAt(),
 });
 
