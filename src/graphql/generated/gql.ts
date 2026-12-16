@@ -30,6 +30,7 @@ type Documents = {
     "\n  mutation DeleteProvider($id: ID!) {\n    deleteProvider(id: $id)\n  }\n": typeof types.DeleteProviderDocument,
     "\n  mutation RegenerateGuestLink($reservationId: ID!) {\n    regenerateGuestLink(reservationId: $reservationId) {\n      id\n    }\n  }\n": typeof types.RegenerateGuestLinkDocument,
     "\n  mutation SetReservationStatus($id: ID!, $status: ReservationStatus!) {\n    setReservationStatus(id: $id, status: $status) {\n      id\n      status\n    }\n  }\n": typeof types.SetReservationStatusDocument,
+    "\n  mutation ResetStayProgress($id: ID!) {\n    resetStayProgress(id: $id) {\n      id\n    }\n  }\n": typeof types.ResetStayProgressDocument,
     "\n  mutation CreateReservation($input: ReservationInput!) {\n    createReservation(input: $input) {\n      id\n      reference\n      guestLink\n    }\n  }\n": typeof types.CreateReservationDocument,
     "\n  mutation UpdateReservation($id: ID!, $input: ReservationInput!) {\n    updateReservation(id: $id, input: $input) {\n      id\n    }\n  }\n": typeof types.UpdateReservationDocument,
     "\n  mutation CreateAdminUser($input: AdminUserInput!) {\n    createAdminUser(input: $input) {\n      id\n      email\n    }\n  }\n": typeof types.CreateAdminUserDocument,
@@ -55,6 +56,7 @@ const documents: Documents = {
     "\n  mutation DeleteProvider($id: ID!) {\n    deleteProvider(id: $id)\n  }\n": types.DeleteProviderDocument,
     "\n  mutation RegenerateGuestLink($reservationId: ID!) {\n    regenerateGuestLink(reservationId: $reservationId) {\n      id\n    }\n  }\n": types.RegenerateGuestLinkDocument,
     "\n  mutation SetReservationStatus($id: ID!, $status: ReservationStatus!) {\n    setReservationStatus(id: $id, status: $status) {\n      id\n      status\n    }\n  }\n": types.SetReservationStatusDocument,
+    "\n  mutation ResetStayProgress($id: ID!) {\n    resetStayProgress(id: $id) {\n      id\n    }\n  }\n": types.ResetStayProgressDocument,
     "\n  mutation CreateReservation($input: ReservationInput!) {\n    createReservation(input: $input) {\n      id\n      reference\n      guestLink\n    }\n  }\n": types.CreateReservationDocument,
     "\n  mutation UpdateReservation($id: ID!, $input: ReservationInput!) {\n    updateReservation(id: $id, input: $input) {\n      id\n    }\n  }\n": types.UpdateReservationDocument,
     "\n  mutation CreateAdminUser($input: AdminUserInput!) {\n    createAdminUser(input: $input) {\n      id\n      email\n    }\n  }\n": types.CreateAdminUserDocument,
@@ -125,6 +127,10 @@ export function graphql(source: "\n  mutation RegenerateGuestLink($reservationId
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  mutation SetReservationStatus($id: ID!, $status: ReservationStatus!) {\n    setReservationStatus(id: $id, status: $status) {\n      id\n      status\n    }\n  }\n"): typeof import('./graphql').SetReservationStatusDocument;
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation ResetStayProgress($id: ID!) {\n    resetStayProgress(id: $id) {\n      id\n    }\n  }\n"): typeof import('./graphql').ResetStayProgressDocument;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

@@ -24,6 +24,34 @@ const SetReservationStatusMutation = graphql(`
   }
 `);
 
+const ResetStayProgressMutation = graphql(`
+  mutation ResetStayProgress($id: ID!) {
+    resetStayProgress(id: $id) {
+      id
+    }
+  }
+`);
+
+/** Clears the guest's arrival and departure confirmations. Asks first. */
+export function ResetStayProgressButton({ reservationId }: { reservationId: string }) {
+  const t = useTranslations("admin.reservations.resetProgress");
+  const reset = useMutation(() => gqlRequest(ResetStayProgressMutation, { id: reservationId }));
+  return (
+    <>
+      <ConfirmButton
+        className="btn btn-ghost btn-sm self-start"
+        label={t("button")}
+        title={t("title")}
+        body={t("body")}
+        confirmLabel={t("confirm")}
+        disabled={reset.pending}
+        onConfirm={() => reset.run()}
+      />
+      <ErrorMessage code={reset.errorCode} />
+    </>
+  );
+}
+
 /** Replaces a guest link that was sent to the wrong person. Asks first: the old link stops working. */
 export function RegenerateLinkButton({ reservationId, className }: { reservationId: string; className?: string }) {
   const t = useTranslations("admin.reservations");

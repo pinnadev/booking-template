@@ -428,7 +428,13 @@
       "cancelledTitle": "Réservation annulée",
       "cancelSection": "Annulation",
       "restoreHint": "Rétablir la réservation rouvre le même lien de livret.",
-      "cancelHint": "Le voyageur ne pourra plus ouvrir son livret."
+      "cancelHint": "Le voyageur ne pourra plus ouvrir son livret.",
+      "resetProgress": {
+        "button": "Réinitialiser l’arrivée et le départ",
+        "title": "Réinitialiser l’arrivée et le départ ?",
+        "body": "Les confirmations du voyageur (« J’ai mes clés », « Confirmer mon départ ») sont effacées. Le livret revient au moment fixé par les dates du séjour.",
+        "confirm": "Réinitialiser"
+      }
     },
     "orders": {
       "title": "Commandes",

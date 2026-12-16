@@ -156,6 +156,21 @@ export async function setReservationStatus(id: string, status: ReservationStatus
   return updated;
 }
 
+/**
+ * Forgets that the guest confirmed their arrival and their departure: the guidebook
+ * goes back to the moment set by the dates (useful after a test or a demo, or when
+ * a guest pressed the button too early).
+ */
+export async function resetStayProgress(id: string) {
+  const [updated] = await db()
+    .update(reservations)
+    .set({ checkedInAt: null, checkedOutAt: null })
+    .where(eq(reservations.id, id))
+    .returning();
+  if (!updated) throw new NotFoundError("Reservation not found");
+  return updated;
+}
+
 /** Replaces the guest link, for instance when it was sent to the wrong person. The old link stops working at once. */
 export async function regenerateGuestLink(reservationId: string) {
   const [updated] = await db()

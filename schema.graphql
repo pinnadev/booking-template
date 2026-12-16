@@ -207,6 +207,9 @@ type Mutation {
   deleteProvider(id: ID!): Boolean!
   markOrderDelivered(orderId: ID!): Order!
   regenerateGuestLink(reservationId: ID!): AdminReservation!
+
+  """Clears the guest's arrival and departure confirmations."""
+  resetStayProgress(id: ID!): AdminReservation!
   setExtraActive(active: Boolean!, id: ID!): Extra!
 
   """Cancelling closes the guest link at once; confirming again reopens it."""

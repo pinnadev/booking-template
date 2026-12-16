@@ -5,6 +5,7 @@ import {
   listReservations,
   regenerateGuestLink,
   RESERVATION_FILTERS,
+  resetStayProgress,
   setReservationStatus,
   updateReservation,
 } from "@/server/services/reservations";
@@ -90,6 +91,15 @@ export function defineReservationTypes(builder: Builder, { LocaleEnum }: CommonT
       resolve: (_, { id, status }, context) => {
         requireAdmin(context);
         return setReservationStatus(id, status);
+      },
+    }),
+    resetStayProgress: t.field({
+      type: AdminReservationRef,
+      description: "Clears the guest's arrival and departure confirmations.",
+      args: { id: t.arg.id({ required: true }) },
+      resolve: (_, { id }, context) => {
+        requireAdmin(context);
+        return resetStayProgress(id);
       },
     }),
     regenerateGuestLink: t.field({

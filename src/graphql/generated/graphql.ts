@@ -239,6 +239,13 @@ export type SetReservationStatusMutationVariables = Exact<{
 
 export type SetReservationStatusMutation = { setReservationStatus: { id: string, status: ReservationStatus } };
 
+export type ResetStayProgressMutationVariables = Exact<{
+  id: string;
+}>;
+
+
+export type ResetStayProgressMutation = { resetStayProgress: { id: string } };
+
 export type CreateReservationMutationVariables = Exact<{
   input: ReservationInput;
 }>;
@@ -432,6 +439,13 @@ export const SetReservationStatusDocument = new TypedDocumentString(`
   }
 }
     `) as unknown as TypedDocumentString<SetReservationStatusMutation, SetReservationStatusMutationVariables>;
+export const ResetStayProgressDocument = new TypedDocumentString(`
+    mutation ResetStayProgress($id: ID!) {
+  resetStayProgress(id: $id) {
+    id
+  }
+}
+    `) as unknown as TypedDocumentString<ResetStayProgressMutation, ResetStayProgressMutationVariables>;
 export const CreateReservationDocument = new TypedDocumentString(`
     mutation CreateReservation($input: ReservationInput!) {
   createReservation(input: $input) {

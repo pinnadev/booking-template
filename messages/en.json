@@ -428,7 +428,13 @@
       "cancelledTitle": "Reservation cancelled",
       "cancelSection": "Cancellation",
       "restoreHint": "Restoring the reservation reopens the same guidebook link.",
-      "cancelHint": "The guest will no longer be able to open their guidebook."
+      "cancelHint": "The guest will no longer be able to open their guidebook.",
+      "resetProgress": {
+        "button": "Reset arrival and departure",
+        "title": "Reset arrival and departure?",
+        "body": "The guest’s confirmations (“I have the keys”, “Confirm my departure”) are cleared. The guidebook goes back to the moment set by the stay dates.",
+        "confirm": "Reset"
+      }
     },
     "orders": {
       "title": "Orders",

@@ -1,7 +1,11 @@
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { AdminPageHeader } from "@/components/admin/page-header";
-import { RegenerateLinkButton, ReservationStatusButton } from "@/components/admin/reservation-actions";
+import {
+  RegenerateLinkButton,
+  ReservationStatusButton,
+  ResetStayProgressButton,
+} from "@/components/admin/reservation-actions";
 import { ReservationForm } from "@/components/admin/reservation-form";
 import { OrderStatusBadge } from "@/components/admin/order-status-badge";
 import { StayStatusBadge } from "@/components/admin/stay-status-badge";
@@ -173,6 +177,9 @@ export default async function ReservationPage({ params }: PageProps<"/[locale]/a
                   </li>
                 ))}
               </ul>
+              {(reservation.checkedInAt || reservation.checkedOutAt) && (
+                <ResetStayProgressButton reservationId={reservation.id} />
+              )}
             </div>
           </section>
 
