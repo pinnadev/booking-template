@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { ErrorMessage } from "@/components/ui/error-message";
+import { SuccessMessage } from "@/components/ui/success-message";
 import { useMutation } from "@/components/ui/use-mutation";
 import { gqlRequest } from "@/graphql/client";
 import { graphql } from "@/graphql/generated";
@@ -46,9 +47,9 @@ export function AssistantCheck() {
       </button>
       <ErrorMessage code={test.errorCode} />
       {check?.ok && (
-        <p role="status" className="alert alert-success alert-soft text-sm">
+        <SuccessMessage>
           {t("ok", { model: check.model ?? "", seconds: (check.durationMs / 1000).toFixed(1) })}
-        </p>
+        </SuccessMessage>
       )}
       {check && !check.ok && (
         <div role="alert" className="alert alert-error alert-soft flex max-w-xl flex-col items-start gap-1 text-sm">

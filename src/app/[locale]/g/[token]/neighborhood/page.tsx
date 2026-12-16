@@ -1,3 +1,4 @@
+import { Thumb } from "@/components/guest/home-sections";
 import { getTranslations } from "next-intl/server";
 import { PageTitle } from "@/components/guest/page-title";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -49,10 +50,7 @@ export default async function NeighborhoodPage({
               .filter((place) => place.category === active)
               .map((place) => (
                 <li key={place.name} className="card overflow-hidden border border-base-300 bg-base-100">
-                  {place.photoUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element -- uploads are already resized by the server
-                    <img src={place.photoUrl} alt="" loading="lazy" className="aspect-[2/1] w-full object-cover" />
-                  )}
+                  <Thumb src={place.photoUrl} className="aspect-[2/1] w-full" />
                   <div className="flex flex-col gap-2 p-4">
                     <div className="flex items-start justify-between gap-3">
                       <h2 className="font-semibold">{place.name}</h2>

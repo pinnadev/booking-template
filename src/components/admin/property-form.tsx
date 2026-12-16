@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { ErrorMessage } from "@/components/ui/error-message";
+import { SuccessMessage } from "@/components/ui/success-message";
 import { InvalidFieldsProvider, TextField } from "@/components/ui/form-fields";
 import { useMutation } from "@/components/ui/use-mutation";
 import { gqlRequest } from "@/graphql/client";
@@ -169,11 +170,7 @@ export function PropertyForm({ propertyId, initial }: { propertyId?: string; ini
           </fieldset>
           {propertyId && <p className="text-xs text-muted">{t("timesHint")}</p>}
           <ErrorMessage code={save.errorCode} />
-          {saved && (
-            <p role="status" className="alert alert-success alert-soft text-sm">
-              {t("saved")}
-            </p>
-          )}
+          {saved && <SuccessMessage>{t("saved")}</SuccessMessage>}
           <div className="card-actions justify-end">
             <button className="btn btn-primary" disabled={save.pending}>
               {save.pending ? t("saving") : propertyId ? t("save") : t("create")}

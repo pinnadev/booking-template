@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "@/components/ui/icon";
+import { SkipLink } from "@/components/ui/route-focus";
 import { Link } from "@/i18n/navigation";
 import { AskButton, type Message } from "./ask-button";
 import type { GuestLayout } from "@/domain/guest-layout";
@@ -56,6 +57,7 @@ export async function GuestShell({
 
   return (
     <div className={`min-h-dvh ${menu ? "lg:pl-64" : ""}`}>
+      <SkipLink />
       {menu ? (
         <>
           <header

@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { ConfirmButton } from "@/components/ui/confirm-button";
 import { ErrorMessage } from "@/components/ui/error-message";
+import { SuccessMessage } from "@/components/ui/success-message";
 import { InvalidFieldsProvider, TextField } from "@/components/ui/form-fields";
 import { useMutation } from "@/components/ui/use-mutation";
 import { gqlRequest } from "@/graphql/client";
@@ -70,11 +71,7 @@ export function AddAdminForm({ minPasswordLength }: { minPasswordLength: number 
             />
           </div>
           <ErrorMessage code={create.errorCode} />
-          {added && (
-            <p role="status" className="alert alert-success alert-soft text-sm">
-              {t("added", { email: added })}
-            </p>
-          )}
+          {added && <SuccessMessage>{t("added", { email: added })}</SuccessMessage>}
           <div className="card-actions justify-end">
             <button className="btn btn-primary" disabled={create.pending}>
               {t("add")}
@@ -151,11 +148,7 @@ export function ChangePasswordForm({ minPasswordLength }: { minPasswordLength: n
           />
         </div>
         <ErrorMessage code={change.errorCode} />
-        {done && (
-          <p role="status" className="alert alert-success alert-soft text-sm">
-            {t("passwordChanged")}
-          </p>
-        )}
+        {done && <SuccessMessage>{t("passwordChanged")}</SuccessMessage>}
         <div className="card-actions justify-end">
           <button className="btn" disabled={change.pending}>
             {t("changePassword")}

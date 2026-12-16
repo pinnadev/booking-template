@@ -110,7 +110,7 @@ export async function CoverPhotos({ view }: { view: GuestView }) {
   );
 }
 
-/** An extra's or a place's photo at a fixed size; nothing when there is none (no empty placeholder). */
+/** A photo at a fixed size (extra, place, equipment); nothing when there is none (no empty placeholder). */
 export function Thumb({ src, className }: { src: string | null | undefined; className: string }) {
   if (!src) return null;
   // eslint-disable-next-line @next/next/no-img-element -- uploads are already resized by the server

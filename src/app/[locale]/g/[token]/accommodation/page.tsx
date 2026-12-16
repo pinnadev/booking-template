@@ -1,5 +1,5 @@
 import { getFormatter, getTranslations } from "next-intl/server";
-import { WifiCard } from "@/components/guest/home-sections";
+import { Thumb, WifiCard } from "@/components/guest/home-sections";
 import { PageTitle, SectionTitle } from "@/components/guest/page-title";
 import { Icon } from "@/components/ui/icon";
 import { localizer, pageParams } from "@/i18n/page";
@@ -67,10 +67,7 @@ export default async function AccommodationPage({ params }: PageProps<"/[locale]
                 className="collapse collapse-arrow join-item border border-base-300 bg-base-100"
               >
                 <summary className="collapse-title flex items-center gap-3 font-semibold">
-                  {item.photoUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element -- uploads are already resized by the server
-                    <img src={item.photoUrl} alt="" loading="lazy" className="size-10 rounded-field object-cover" />
-                  )}
+                  <Thumb src={item.photoUrl} className="size-10 rounded-field" />
                   {l(item.name)}
                 </summary>
                 <div className="collapse-content flex flex-col gap-3 text-sm">

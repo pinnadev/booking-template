@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, type InputHTMLAttributes, type ReactNode } from "react";
+import { createContext, useContext, useId, type InputHTMLAttributes, type ReactNode } from "react";
 import type { Localized } from "@/domain/localized";
 
 /** Paths the server rejected (`INVALID_INPUT`), so each field can mark itself. */
@@ -27,16 +27,28 @@ type FieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "className"> & {
 /** A labelled input, marked in red when the server rejected it. */
 export function TextField({ label, hint, path, className = "", ...input }: FieldProps) {
   const invalid = useIsInvalid(path ?? input.name);
+  const generatedId = useId();
+  const id = input.id ?? generatedId;
+  const hintId = `${id}-hint`;
+  // The hint is a description, not part of the field's name: "Slug", then "Lowercase…".
   return (
-    <label className={`fieldset ${className}`}>
-      <span className="fieldset-legend">{label}</span>
+    <div className={`fieldset ${className}`}>
+      <label htmlFor={id} className="fieldset-legend">
+        {label}
+      </label>
       <input
         {...input}
+        id={id}
         aria-invalid={invalid || undefined}
+        aria-describedby={hint ? hintId : undefined}
         className={`input w-full ${invalid ? "input-error" : ""}`}
       />
-      {hint && <span className="label text-xs whitespace-normal">{hint}</span>}
-    </label>
+      {hint && (
+        <p id={hintId} className="label text-xs whitespace-normal">
+          {hint}
+        </p>
+      )}
+    </div>
   );
 }
 

@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { CopyButton } from "@/components/ui/copy-button";
 import { ErrorMessage } from "@/components/ui/error-message";
+import { SuccessMessage } from "@/components/ui/success-message";
 import { InvalidFieldsProvider, TextField } from "@/components/ui/form-fields";
 import { useMutation } from "@/components/ui/use-mutation";
 import type { Locale } from "@/domain/localized";
@@ -194,11 +195,7 @@ export function ReservationForm({
           </div>
           <p className="text-xs text-muted">{t("timesHint")}</p>
           <ErrorMessage code={save.errorCode} />
-          {saved && (
-            <p role="status" className="alert alert-success alert-soft text-sm">
-              {t("saved")}
-            </p>
-          )}
+          {saved && <SuccessMessage>{t("saved")}</SuccessMessage>}
           <div className="card-actions justify-end">
             <button className="btn btn-primary" disabled={save.pending}>
               {save.pending ? t("saving") : reservationId ? t("save") : t("submit")}
