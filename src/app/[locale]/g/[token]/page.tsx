@@ -85,7 +85,7 @@ export default async function GuestHome({ params }: PageProps<"/[locale]/g/[toke
 
       case "arrivalDay":
         return (
-          <div className="flex flex-col gap-6 lg:max-w-2xl">
+          <div className="mx-auto flex w-full flex-col gap-6 lg:max-w-2xl">
             <HomeHeading
               eyebrow={t("arrivalDay.eyebrow", { time: view.property.checkInTime })}
               title={t("arrivalDay.title")}
@@ -100,7 +100,7 @@ export default async function GuestHome({ params }: PageProps<"/[locale]/g/[toke
 
       case "checkedIn":
         return (
-          <div className="flex flex-col gap-6 lg:max-w-2xl">
+          <div className="mx-auto flex w-full flex-col gap-6 lg:max-w-2xl">
             <HomeHeading
               mark={<SuccessMark />}
               eyebrow={t("checkedIn.eyebrow")}
@@ -167,7 +167,7 @@ export default async function GuestHome({ params }: PageProps<"/[locale]/g/[toke
 
       case "departureDay":
         return (
-          <div className="flex flex-col gap-6 lg:max-w-2xl">
+          <div className="mx-auto flex w-full flex-col gap-6 lg:max-w-2xl">
             <HomeHeading
               eyebrow={t("departureDay.eyebrow", { time: view.property.checkOutTime })}
               title={t("departureDay.title")}
@@ -184,7 +184,7 @@ export default async function GuestHome({ params }: PageProps<"/[locale]/g/[toke
           Math.round((view.reservation.departureAt.getTime() - view.reservation.arrivalAt.getTime()) / 86_400_000),
         );
         return (
-          <div className="flex flex-col gap-6 lg:max-w-2xl">
+          <div className="mx-auto flex w-full flex-col gap-6 lg:max-w-2xl">
             <HomeHeading
               mark={view.reservation.checkedOutAt ? <SuccessMark /> : undefined}
               eyebrow={t("ended.eyebrow")}
