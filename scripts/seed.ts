@@ -2,19 +2,24 @@
  * Loads the demo data from the brief: the Chartrons apartment, reservation R-101,
  * the extras catalogue and the first admin account.
  *
- * Usage: npm run db:seed (reads .env). Safe to run again: it clears the tables first.
+ * Usage: npm run db:seed (reads .env when present, else the environment). Safe to run again: it clears the tables first.
  * Prices, partners and neighbourhood addresses are demo values to replace.
  */
+import "./load-env";
 import { randomBytes } from "node:crypto";
 import { createClient } from "@libsql/client";
 import bcrypt from "bcryptjs";
 import { drizzle } from "drizzle-orm/libsql";
 import type { Guidebook } from "../src/domain/guidebook";
 import { parisDateTime } from "../src/lib/time";
+import { DEFAULT_DATABASE_URL, ensureDatabaseFolder } from "../src/server/db/local-file";
 import * as schema from "../src/server/db/schema";
 
 const db = drizzle(
-  createClient({ url: process.env.DATABASE_URL ?? "file:./data/dev.db", authToken: process.env.DATABASE_AUTH_TOKEN }),
+  createClient({
+    url: ensureDatabaseFolder(process.env.DATABASE_URL || DEFAULT_DATABASE_URL),
+    authToken: process.env.DATABASE_AUTH_TOKEN || undefined,
+  }),
   { schema },
 );
 

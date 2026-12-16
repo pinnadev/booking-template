@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { DEFAULT_DATABASE_URL } from "@/server/db/local-file";
 
 const optional = z
   .string()
@@ -8,7 +9,7 @@ const optional = z
 
 const envSchema = z.object({
   APP_URL: z.string().url().default("http://localhost:3000"),
-  DATABASE_URL: z.string().default("file:./data/dev.db"),
+  DATABASE_URL: optional.transform((value) => value ?? DEFAULT_DATABASE_URL),
   DATABASE_AUTH_TOKEN: optional,
   /** Signs the admin session cookie. Generate one with `openssl rand -base64 32`. */
   AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 characters"),

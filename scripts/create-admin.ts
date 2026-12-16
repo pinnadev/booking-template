@@ -6,6 +6,7 @@
  *
  * The password is read from ADMIN_PASSWORD, or asked for when it is empty.
  */
+import "./load-env";
 import { parseArgs } from "node:util";
 import { createInterface } from "node:readline/promises";
 import { MIN_PASSWORD_LENGTH } from "../src/server/auth/password";

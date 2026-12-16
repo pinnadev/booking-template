@@ -16,9 +16,9 @@
     "db:push": "drizzle-kit push",
     "db:generate": "drizzle-kit generate",
     "db:studio": "drizzle-kit studio",
-    "db:seed": "tsx --env-file=.env scripts/seed.ts",
+    "db:seed": "tsx scripts/seed.ts",
     "db:setup": "npm run db:push && npm run db:seed",
-    "admin:create": "tsx --conditions=react-server --env-file=.env scripts/create-admin.ts",
+    "admin:create": "tsx --conditions=react-server scripts/create-admin.ts",
     "graphql:schema": "tsx --conditions=react-server scripts/print-schema.ts",
     "graphql:codegen": "graphql-codegen",
     "graphql": "npm run graphql:schema && npm run graphql:codegen"

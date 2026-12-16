@@ -2,10 +2,11 @@ import "server-only";
 import { createClient } from "@libsql/client";
 import { drizzle } from "drizzle-orm/libsql";
 import { env } from "@/lib/env";
+import { ensureDatabaseFolder } from "./local-file";
 import * as schema from "./schema";
 
 function createDb() {
-  const client = createClient({ url: env().DATABASE_URL, authToken: env().DATABASE_AUTH_TOKEN });
+  const client = createClient({ url: ensureDatabaseFolder(env().DATABASE_URL), authToken: env().DATABASE_AUTH_TOKEN });
   return drizzle(client, { schema });
 }
 

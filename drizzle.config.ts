@@ -1,11 +1,14 @@
 import { defineConfig } from "drizzle-kit";
+import { DEFAULT_DATABASE_URL, ensureDatabaseFolder, loadEnvFileIfPresent } from "./src/server/db/local-file";
+
+loadEnvFileIfPresent();
 
 export default defineConfig({
   schema: "./src/server/db/schema.ts",
   out: "./drizzle",
   dialect: "turso",
   dbCredentials: {
-    url: process.env.DATABASE_URL ?? "file:./data/dev.db",
-    authToken: process.env.DATABASE_AUTH_TOKEN,
+    url: ensureDatabaseFolder(process.env.DATABASE_URL || DEFAULT_DATABASE_URL),
+    authToken: process.env.DATABASE_AUTH_TOKEN || undefined,
   },
 });
