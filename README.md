@@ -22,7 +22,7 @@ npm run dev
 
 ### Accéder au back-office
 
-http://localhost:3000/fr/admin (la racine `/` y redirige). Identifiants : `ADMIN_EMAIL` / `ADMIN_PASSWORD` du `.env`.
+http://localhost:3000/fr/admin (la racine `/` est une page d’accueil publique, avec un lien « Accès conciergerie »). Identifiants : `ADMIN_EMAIL` / `ADMIN_PASSWORD` du `.env`.
 
 Le compte n’est créé par le seed que si ces deux variables sont remplies. Pour créer un compte, ou changer le mot de passe d’un compte existant, sans toucher aux autres données :
 

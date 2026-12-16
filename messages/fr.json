@@ -828,5 +828,25 @@
       "dismiss": "Fermer",
       "toDeliver": "{count, plural, one {# commande à faire} other {# commandes à faire}}"
     }
+  },
+  "home": {
+    "metaTitle": "Guest Adam · Livret d’accueil",
+    "eyebrow": "Conciergerie à Bordeaux",
+    "title": "Bienvenue chez Guest Adam",
+    "body": "Chaque séjour a son livret d’accueil en ligne : tout ce qu’il faut pour arriver, s’installer et profiter de Bordeaux, sur votre téléphone.",
+    "link": {
+      "title": "Ouvrez votre lien personnel",
+      "body": "Il vous est envoyé par la conciergerie avant votre arrivée, par e-mail ou par SMS. Pas de compte ni d’application à installer."
+    },
+    "content": {
+      "title": "Tout votre séjour au même endroit",
+      "body": "Arrivée pas à pas, code de la porte et wifi au bon moment, équipements, bonnes adresses du quartier et extras à réserver."
+    },
+    "help": {
+      "title": "Vous ne trouvez plus votre lien ?",
+      "body": "Recherchez le message de la conciergerie dans vos e-mails ou vos SMS, ou répondez-y : elle vous le renverra."
+    },
+    "footer": "Guest Adam · Bordeaux",
+    "staff": "Accès conciergerie"
   }
 }

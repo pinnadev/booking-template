@@ -828,5 +828,25 @@
       "dismiss": "Dismiss",
       "toDeliver": "{count, plural, one {# order to do} other {# orders to do}}"
     }
+  },
+  "home": {
+    "metaTitle": "Guest Adam · Welcome guide",
+    "eyebrow": "Concierge service in Bordeaux",
+    "title": "Welcome to Guest Adam",
+    "body": "Every stay has its own online welcome guide: everything you need to arrive, settle in and enjoy Bordeaux, on your phone.",
+    "link": {
+      "title": "Open your personal link",
+      "body": "The concierge sends it to you before you arrive, by email or text message. No account, no app to install."
+    },
+    "content": {
+      "title": "Your whole stay in one place",
+      "body": "Step-by-step arrival, door code and wifi at the right time, equipment, local tips and extras to book."
+    },
+    "help": {
+      "title": "Can’t find your link?",
+      "body": "Look for the concierge’s message in your emails or texts, or reply to it: they will send it again."
+    },
+    "footer": "Guest Adam · Bordeaux",
+    "staff": "Concierge access"
   }
 }
