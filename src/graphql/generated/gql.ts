@@ -15,6 +15,7 @@ import * as types from './graphql';
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type Documents = {
+    "\n  mutation TestAssistant {\n    testAssistant {\n      ok\n      model\n      reason\n      detail\n      durationMs\n    }\n  }\n": typeof types.TestAssistantDocument,
     "\n  mutation SetExtraActive($id: ID!, $active: Boolean!) {\n    setExtraActive(id: $id, active: $active) {\n      id\n    }\n  }\n": typeof types.SetExtraActiveDocument,
     "\n  mutation CreateExtra($propertyId: ID!, $input: ExtraInput!) {\n    createExtra(propertyId: $propertyId, input: $input) {\n      id\n    }\n  }\n": typeof types.CreateExtraDocument,
     "\n  mutation UpdateExtra($id: ID!, $input: ExtraInput!) {\n    updateExtra(id: $id, input: $input) {\n      id\n    }\n  }\n": typeof types.UpdateExtraDocument,
@@ -39,6 +40,7 @@ type Documents = {
     "\n  mutation StartCheckout($token: String!, $locale: Locale!, $lines: [OrderLineInput!]!) {\n    startCheckout(token: $token, locale: $locale, lines: $lines) {\n      orderId\n      checkoutUrl\n    }\n  }\n": typeof types.StartCheckoutDocument,
 };
 const documents: Documents = {
+    "\n  mutation TestAssistant {\n    testAssistant {\n      ok\n      model\n      reason\n      detail\n      durationMs\n    }\n  }\n": types.TestAssistantDocument,
     "\n  mutation SetExtraActive($id: ID!, $active: Boolean!) {\n    setExtraActive(id: $id, active: $active) {\n      id\n    }\n  }\n": types.SetExtraActiveDocument,
     "\n  mutation CreateExtra($propertyId: ID!, $input: ExtraInput!) {\n    createExtra(propertyId: $propertyId, input: $input) {\n      id\n    }\n  }\n": types.CreateExtraDocument,
     "\n  mutation UpdateExtra($id: ID!, $input: ExtraInput!) {\n    updateExtra(id: $id, input: $input) {\n      id\n    }\n  }\n": types.UpdateExtraDocument,
@@ -63,6 +65,10 @@ const documents: Documents = {
     "\n  mutation StartCheckout($token: String!, $locale: Locale!, $lines: [OrderLineInput!]!) {\n    startCheckout(token: $token, locale: $locale, lines: $lines) {\n      orderId\n      checkoutUrl\n    }\n  }\n": types.StartCheckoutDocument,
 };
 
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation TestAssistant {\n    testAssistant {\n      ok\n      model\n      reason\n      detail\n      durationMs\n    }\n  }\n"): typeof import('./graphql').TestAssistantDocument;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

@@ -20,7 +20,8 @@
       "WRONG_PASSWORD": "Le mot de passe actuel est incorrect.",
       "CANNOT_DELETE_SELF": "Vous ne pouvez pas supprimer votre propre compte.",
       "LAST_ADMIN": "Il faut garder au moins un compte.",
-      "INVALID_ORDER": "Cette commande a déjà changé de statut. Rechargez la page."
+      "INVALID_ORDER": "Cette commande a déjà changé de statut. Rechargez la page.",
+      "RATE_LIMITED": "Trop de tentatives. Réessayez dans quelques minutes."
     },
     "list": {
       "moveUp": "Monter {item}",
@@ -802,7 +803,24 @@
         "offTopic": "Hors sujet"
       },
       "reservationTitle": "Questions à l’assistant",
-      "reservationEmpty": "Le voyageur n’a encore rien demandé à l’assistant."
+      "reservationEmpty": "Le voyageur n’a encore rien demandé à l’assistant.",
+      "check": {
+        "run": "Tester l’assistant",
+        "running": "Test en cours…",
+        "ok": "L’assistant fonctionne ({model}, réponse en {seconds} s).",
+        "reasons": {
+          "notConfigured": "OPENAI_API_KEY ou OPENAI_MODEL est vide dans la configuration du serveur.",
+          "invalidKey": "La clé OPENAI_API_KEY est refusée par OpenAI : vérifiez-la ou créez-en une nouvelle.",
+          "forbidden": "Cette clé n’a pas accès au modèle « {model} » ou au projet OpenAI.",
+          "unknownModel": "Le modèle « {model} » n’existe pas ou n’est pas disponible pour ce compte : corrigez OPENAI_MODEL.",
+          "noCredit": "Le compte OpenAI n’a plus de crédit : ajoutez-en dans la facturation OpenAI.",
+          "rateLimited": "OpenAI limite les requêtes pour le moment : réessayez dans une minute.",
+          "cutShort": "Le modèle « {model} » s’est arrêté avant de répondre (limite de longueur).",
+          "badAnswer": "Le modèle « {model} » n’a pas répondu au format attendu : essayez un autre modèle.",
+          "unreachable": "Le serveur n’arrive pas à joindre OpenAI (réseau, pare-feu ou DNS).",
+          "other": "L’appel à OpenAI a échoué."
+        }
+      }
     },
     "orderAlert": {
       "title": "Nouvelle commande n° {number}",

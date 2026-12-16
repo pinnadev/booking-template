@@ -3,7 +3,13 @@ import { localize, type Locale } from "@/domain/localized";
 import { asc, desc, eq, inArray, lt } from "drizzle-orm";
 import { db } from "@/server/db/client";
 import { assistantMessages, reservations } from "@/server/db/schema";
-import { generateAnswer, type ChatMessage } from "@/server/integrations/openai";
+import { env } from "@/lib/env";
+import {
+  classifyAssistantFailure,
+  generateAnswer,
+  type AssistantFailure,
+  type ChatMessage,
+} from "@/server/integrations/openai";
 import type { GuestView } from "./guest";
 
 /**
@@ -136,4 +142,29 @@ export async function purgeOldConversations(now = new Date()) {
   const cutoff = new Date(now.getTime() - ASSISTANT_RETENTION_DAYS * 86_400_000);
   const ended = db().select({ id: reservations.id }).from(reservations).where(lt(reservations.departureAt, cutoff));
   await db().delete(assistantMessages).where(inArray(assistantMessages.reservationId, ended));
+}
+
+/**
+ * One tiny call with the real settings, for the back-office to check the assistant
+ * works (the server logs are not always at hand). Says what to fix when it does not.
+ */
+export async function testAssistant(): Promise<{
+  ok: boolean;
+  model: string | null;
+  reason: AssistantFailure | null;
+  detail: string | null;
+  durationMs: number;
+}> {
+  const model = env().OPENAI_MODEL || null;
+  const started = Date.now();
+  try {
+    await generateAnswer({
+      instructions: 'Health check. Reply with answer "ok" and outcome "answered".',
+      messages: [{ role: "user", content: "ok?" }],
+    });
+    return { ok: true, model, reason: null, detail: null, durationMs: Date.now() - started };
+  } catch (error) {
+    const { reason, detail } = classifyAssistantFailure(error);
+    return { ok: false, model, reason, detail, durationMs: Date.now() - started };
+  }
 }

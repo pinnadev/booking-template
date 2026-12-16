@@ -14,6 +14,7 @@ const KNOWN_CODES = [
   "CANNOT_DELETE_SELF",
   "LAST_ADMIN",
   "INVALID_ORDER",
+  "RATE_LIMITED",
 ] as const;
 type KnownCode = (typeof KNOWN_CODES)[number];
 

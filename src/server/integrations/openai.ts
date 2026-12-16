@@ -26,6 +26,42 @@ export function isReasoningModel(model: string): boolean {
   return /^(gpt-5|o\d)/.test(model);
 }
 
+export const ASSISTANT_FAILURES = [
+  "notConfigured",
+  "invalidKey",
+  "forbidden",
+  "unknownModel",
+  "noCredit",
+  "rateLimited",
+  "cutShort",
+  "badAnswer",
+  "unreachable",
+  "other",
+] as const;
+export type AssistantFailure = (typeof ASSISTANT_FAILURES)[number];
+
+/**
+ * What went wrong with a call, in terms of what to fix: the key, the model, the
+ * OpenAI account, or the answer itself. `detail` is OpenAI's own message, for admins.
+ */
+export function classifyAssistantFailure(error: unknown): { reason: AssistantFailure; detail: string } {
+  const detail = error instanceof Error ? error.message : String(error);
+  if (error instanceof AssistantNotConfiguredError) return { reason: "notConfigured", detail };
+  if (error instanceof AssistantFailedError) {
+    return { reason: detail.includes("cut short") ? "cutShort" : "badAnswer", detail };
+  }
+  if (error instanceof OpenAI.APIConnectionError) return { reason: "unreachable", detail };
+  if (error instanceof OpenAI.APIError) {
+    if (error.status === 401) return { reason: "invalidKey", detail };
+    if (error.status === 403) return { reason: "forbidden", detail };
+    if (error.status === 404 || error.code === "model_not_found") return { reason: "unknownModel", detail };
+    if (error.status === 429) {
+      return { reason: error.code === "insufficient_quota" ? "noCredit" : "rateLimited", detail };
+    }
+  }
+  return { reason: "other", detail };
+}
+
 let client: OpenAI | undefined;
 
 export function isAssistantConfigured(): boolean {

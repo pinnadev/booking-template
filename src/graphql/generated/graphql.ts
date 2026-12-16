@@ -10,6 +10,18 @@ export type AdminUserInput = {
   password: string;
 };
 
+export type AssistantFailure =
+  | 'badAnswer'
+  | 'cutShort'
+  | 'forbidden'
+  | 'invalidKey'
+  | 'noCredit'
+  | 'notConfigured'
+  | 'other'
+  | 'rateLimited'
+  | 'unknownModel'
+  | 'unreachable';
+
 export type ExtraInput = {
   active: boolean;
   /** See `deadlineSchema` in src/domain/extras.ts. */
@@ -118,6 +130,11 @@ export type ReservationInput = {
 export type ReservationStatus =
   | 'cancelled'
   | 'confirmed';
+
+export type TestAssistantMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type TestAssistantMutation = { testAssistant: { ok: boolean, model: string | null, reason: AssistantFailure | null, detail: string | null, durationMs: number } };
 
 export type SetExtraActiveMutationVariables = Exact<{
   id: string;
@@ -301,6 +318,17 @@ export class TypedDocumentString<TResult, TVariables>
   }
 }
 
+export const TestAssistantDocument = new TypedDocumentString(`
+    mutation TestAssistant {
+  testAssistant {
+    ok
+    model
+    reason
+    detail
+    durationMs
+  }
+}
+    `) as unknown as TypedDocumentString<TestAssistantMutation, TestAssistantMutationVariables>;
 export const SetExtraActiveDocument = new TypedDocumentString(`
     mutation SetExtraActive($id: ID!, $active: Boolean!) {
   setExtraActive(id: $id, active: $active) {

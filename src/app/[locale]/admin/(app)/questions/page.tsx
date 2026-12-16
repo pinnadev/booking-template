@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { AssistantCheck } from "@/components/admin/assistant-check";
 import { AssistantExchange } from "@/components/admin/assistant-exchange";
 import { AdminPageHeader, LinkTabs } from "@/components/admin/page-header";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -23,7 +24,11 @@ export default async function QuestionsPage({ params, searchParams }: PageProps<
 
   return (
     <div className="flex flex-col gap-6">
-      <AdminPageHeader title={t("title")} description={t("description", { days: ASSISTANT_RETENTION_DAYS })} />
+      <AdminPageHeader
+        title={t("title")}
+        description={t("description", { days: ASSISTANT_RETENTION_DAYS })}
+        actions={<AssistantCheck />}
+      />
 
       <LinkTabs
         label={t("filter")}

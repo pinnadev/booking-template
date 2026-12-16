@@ -44,6 +44,28 @@ input AdminUserInput {
   password: String!
 }
 
+type AssistantCheck {
+  """OpenAI's own message, for admins."""
+  detail: String
+  durationMs: Int!
+  model: String
+  ok: Boolean!
+  reason: AssistantFailure
+}
+
+enum AssistantFailure {
+  badAnswer
+  cutShort
+  forbidden
+  invalidKey
+  noCredit
+  notConfigured
+  other
+  rateLimited
+  unknownModel
+  unreachable
+}
+
 type CheckoutPayload {
   checkoutUrl: String!
   orderId: ID!
@@ -194,6 +216,11 @@ type Mutation {
   Creates an order waiting for payment and returns the Stripe Checkout URL.
   """
   startCheckout(lines: [OrderLineInput!]!, locale: Locale!, token: String!): CheckoutPayload!
+
+  """
+  Sends one tiny request to OpenAI with the server's settings and says what fails, if anything.
+  """
+  testAssistant: AssistantCheck!
 
   """New prices apply to new orders only."""
   updateExtra(id: ID!, input: ExtraInput!): Extra!

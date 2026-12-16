@@ -20,7 +20,8 @@
       "WRONG_PASSWORD": "The current password is wrong.",
       "CANNOT_DELETE_SELF": "You cannot remove your own account.",
       "LAST_ADMIN": "At least one account must remain.",
-      "INVALID_ORDER": "This order has already changed status. Reload the page."
+      "INVALID_ORDER": "This order has already changed status. Reload the page.",
+      "RATE_LIMITED": "Too many attempts. Try again in a few minutes."
     },
     "list": {
       "moveUp": "Move {item} up",
@@ -802,7 +803,24 @@
         "offTopic": "Off topic"
       },
       "reservationTitle": "Assistant questions",
-      "reservationEmpty": "The guest has not asked the assistant anything yet."
+      "reservationEmpty": "The guest has not asked the assistant anything yet.",
+      "check": {
+        "run": "Test the assistant",
+        "running": "Testing…",
+        "ok": "The assistant works ({model}, answered in {seconds} s).",
+        "reasons": {
+          "notConfigured": "OPENAI_API_KEY or OPENAI_MODEL is empty in the server settings.",
+          "invalidKey": "OpenAI rejects OPENAI_API_KEY: check it or create a new one.",
+          "forbidden": "This key has no access to the “{model}” model or to the OpenAI project.",
+          "unknownModel": "The “{model}” model does not exist or is not available to this account: fix OPENAI_MODEL.",
+          "noCredit": "The OpenAI account has no credit left: add some in OpenAI billing.",
+          "rateLimited": "OpenAI is limiting requests right now: try again in a minute.",
+          "cutShort": "The “{model}” model stopped before answering (length limit).",
+          "badAnswer": "The “{model}” model did not answer in the expected format: try another model.",
+          "unreachable": "The server cannot reach OpenAI (network, firewall or DNS).",
+          "other": "The call to OpenAI failed."
+        }
+      }
     },
     "orderAlert": {
       "title": "New order #{number}",

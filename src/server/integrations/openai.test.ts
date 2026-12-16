@@ -2,14 +2,20 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 const create = vi.fn();
-vi.mock("openai", () => ({
-  default: class {
+vi.mock("openai", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("openai")>();
+  class FakeOpenAI {
     responses = { create };
-  },
-}));
+    static APIError = actual.default.APIError;
+    static APIConnectionError = actual.default.APIConnectionError;
+  }
+  return { default: FakeOpenAI };
+});
 const settings = { OPENAI_API_KEY: "sk-test", OPENAI_MODEL: "gpt-5-mini" };
 vi.mock("@/lib/env", () => ({ env: () => settings }));
-const { generateAnswer, isReasoningModel } = await import("./openai");
+const { AssistantNotConfiguredError, classifyAssistantFailure, generateAnswer, isReasoningModel } =
+  await import("./openai");
+const { APIError, APIConnectionError } = (await import("openai")).default;
 
 const call = () => generateAnswer({ instructions: "…", messages: [{ role: "user", content: "Wifi ?" }] });
 
@@ -63,4 +69,27 @@ describe("isReasoningModel", () => {
     ["gpt-4.1-mini", false],
     ["gpt-4o", false],
   ])("%s → %s", (model, expected) => expect(isReasoningModel(model)).toBe(expected));
+});
+
+describe("classifyAssistantFailure", () => {
+  const apiError = (status: number, code?: string) =>
+    APIError.generate(status, { error: { message: "nope", code } }, undefined, new Headers());
+
+  it.each([
+    [apiError(401, "invalid_api_key"), "invalidKey"],
+    [apiError(403), "forbidden"],
+    [apiError(404, "model_not_found"), "unknownModel"],
+    [apiError(429, "insufficient_quota"), "noCredit"],
+    [apiError(429, "rate_limit_exceeded"), "rateLimited"],
+    [new APIConnectionError({ message: "ENOTFOUND" }), "unreachable"],
+    [new AssistantNotConfiguredError(), "notConfigured"],
+    [new Error("boom"), "other"],
+  ])("%s → %s", (error, reason) => expect(classifyAssistantFailure(error).reason).toBe(reason));
+
+  it("tells an answer cut short from a malformed one", async () => {
+    create.mockResolvedValue({ status: "incomplete", incomplete_details: { reason: "max_output_tokens" } });
+    expect(classifyAssistantFailure(await call().catch((error) => error)).reason).toBe("cutShort");
+    create.mockResolvedValue({ status: "completed", output_text: "Bonjour" });
+    expect(classifyAssistantFailure(await call().catch((error) => error)).reason).toBe("badAnswer");
+  });
 });
