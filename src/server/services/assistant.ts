@@ -1,6 +1,7 @@
 import "server-only";
 import { localize, type Locale } from "@/domain/localized";
 import { asc, desc, eq, inArray, lt } from "drizzle-orm";
+import { APP_TIME_ZONE, dayAsDate } from "@/lib/time";
 import { db } from "@/server/db/client";
 import { assistantMessages, reservations } from "@/server/db/schema";
 import { env } from "@/lib/env";
@@ -21,13 +22,27 @@ export function buildGuidebookContext(view: GuestView, locale: Locale): string {
   const { property, reservation, access, extras } = view;
   const book = property.guidebook;
   const l = (text: { fr: string; en: string }) => localize(text, locale);
+  // Dates written out in the guest's language, Paris time: the model copies what it is given,
+  // so an ISO date here ends up as "2027-01-07" in a French answer.
+  const tag = locale === "fr" ? "fr-FR" : "en-GB";
+  const day = (date: Date) =>
+    new Intl.DateTimeFormat(tag, {
+      timeZone: APP_TIME_ZONE,
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }).format(date);
+  const time = (date: Date) =>
+    new Intl.DateTimeFormat(tag, { timeZone: APP_TIME_ZONE, hour: "2-digit", minute: "2-digit" }).format(date);
+  const at = (date: Date) => `${day(date)}, ${time(date)}`;
 
   const sections = [
     `Property: ${property.name}, ${property.address}.`,
-    `Guest: ${reservation.guestName}. Arrival ${reservation.arrivalAt.toISOString()}, departure ${reservation.departureAt.toISOString()} (display times in Europe/Paris). Standard check-in ${property.checkInTime}, check-out ${property.checkOutTime}.`,
+    `Guest: ${reservation.guestName}. Arrival: ${at(reservation.arrivalAt)}. Departure: ${at(reservation.departureAt)} (Paris time). Standard check-in ${property.checkInTime}, check-out ${property.checkOutTime}.`,
     access
       ? `Door code: ${access.doorCode}. Wifi network: ${access.wifiNetwork}, password: ${access.wifiPassword}.`
-      : `The door code and the wifi are not available yet: they appear in the guidebook from ${view.accessVisibleFrom}. Never guess them.`,
+      : `The door code and the wifi are not available yet: they appear in the guidebook from ${day(dayAsDate(view.accessVisibleFrom))}. Never guess them.`,
     `Arrival steps: ${book.arrival.steps.map((step, index) => `${index + 1}. ${l(step.text)}`).join(" ")}`,
     `Getting here: ${book.arrival.routes.map((route) => `${l(route.from)}: ${l(route.directions)} (${l(route.duration)})`).join(" ")}`,
     `Parking: ${l(book.arrival.parking)}`,
@@ -67,6 +82,9 @@ export function buildInstructions(view: GuestView, locale: Locale): string {
     "- For an emergency (fire, injury, medical, break-in), give the European emergency number 112 first, then the concierge.",
     "",
     `Style: answer in ${language}, in two or three short sentences, plain text without markdown or links.`,
+    locale === "fr"
+      ? 'Write dates and times the French way, as the guidebook gives them ("jeudi 7 janvier", "16:00"), never as 2027-01-07 or in English. Say "le livret", not "guidebook".'
+      : 'Write dates and times the way the guidebook gives them ("Thursday 7 January", "16:00"), never as 2027-01-07.',
     "Set outcome to answered when the guidebook answered the question.",
     "",
     "<guidebook>",

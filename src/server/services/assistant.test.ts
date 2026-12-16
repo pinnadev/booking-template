@@ -55,6 +55,16 @@ describe("buildInstructions", () => {
     expect(prompt).toContain("answer in French");
   });
 
+  it("gives dates in the guest's language, never as ISO dates", () => {
+    const fr = buildInstructions(view(), "fr");
+    expect(fr).toContain("jeudi 7 janvier 2027");
+    expect(fr).toContain("vendredi 8 janvier 2027, 16:00");
+    expect(fr.slice(fr.lastIndexOf("<guidebook>"))).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+    const en = buildInstructions(view(), "en");
+    expect(en).toMatch(/Thursday,? 7 January 2027/);
+    expect(en).toMatch(/Sunday,? 10 January 2027, 11:00/);
+  });
+
   it("does not let guidebook text close its own tag", () => {
     const tricky = view();
     tricky.property.guidebook.warnings = [
