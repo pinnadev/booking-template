@@ -76,7 +76,7 @@ Avec `ENABLE_TIME_TRAVEL=true`, le paramètre `?at=` règle l’horloge (gardée
 
 | Besoin      | Choix                                                                    | Pourquoi                                                                                                 |
 | ----------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| Framework   | Next.js 16 (App Router, Turbopack), React 19                             | Pages serveur pour le livret (rapide sur mobile), API dans le même projet                                |
+| Framework   | Next.js 16 (App Router ; Turbopack en dev, webpack au build), React 19   | Pages serveur pour le livret (rapide sur mobile), API dans le même projet                                |
 | UI          | Tailwind 4 + daisyUI 5, thème `guestadam`                                | Composants accessibles sans librairie JS, thème issu des maquettes                                       |
 | État client | Zustand (panier persistant, lié au lien voyageur)                        | Petit, sans boilerplate                                                                                  |
 | API         | GraphQL : Pothos (code-first) + Yoga, client typé par codegen            | Le schéma est typé par le code serveur, les requêtes client par le schéma                                |
@@ -186,6 +186,14 @@ L’application est un serveur Node.js (pas un site statique), avec une base SQL
 6. Déclarer `https://<domaine>/api/stripe/webhook` dans Stripe.
 
 À sauvegarder régulièrement : le fichier de base et le dossier `UPLOAD_DIR`.
+
+### Serveur Linux ancien (glibc < 2.29)
+
+Le build de production passe par webpack (`next build --webpack`) et non par Turbopack : Turbopack exige le compilateur natif de Next.js, qui demande glibc 2.29 ou plus. Sur un serveur plus ancien (Debian 10, Ubuntu 18.04…), Next.js se rabat sur son compilateur WebAssembly, que webpack accepte. Pour la même raison, la configuration est en JavaScript (`next.config.mjs`) et Tailwind passe par PostCSS (`postcss.config.mjs`). `npm run build:turbopack` reste disponible sur une machine récente.
+
+Pour reproduire le serveur en local : `NEXT_TEST_WASM=1 npm run build`.
+
+Quatre paquets gardent un binaire natif, sans repli WebAssembly : `@tailwindcss/oxide` et `lightningcss` (pendant le build), `@libsql/client` et `sharp` (au démarrage, base de données et photos). S’ils refusent de se charger, seule une mise à jour du système règle le problème durablement.
 
 ## Licence
 
