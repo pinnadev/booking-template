@@ -14,34 +14,38 @@ export default async function ContactsPage({ params }: PageProps<"/[locale]/g/[t
   const view = await loadGuestView(token);
   const t = await getTranslations("guest.contacts");
   const { contacts } = view.property.guidebook;
+  const l = localizer(locale);
+  const hours = l(contacts.openingHours).trim();
+  const hasContact = Boolean(contacts.conciergePhone.trim() || contacts.conciergeEmail.trim());
 
   return (
     <>
       <PageTitle>{t("title")}</PageTitle>
       <div className="flex flex-col gap-8">
-        <section className="card border border-base-300 bg-base-100 shadow-soft">
-          <div className="card-body gap-3">
-            <h2 className="font-semibold">{t("concierge")}</h2>
-            <p className="text-sm text-muted">{localizer(locale)(contacts.openingHours)}</p>
-            {contacts.conciergePhone || contacts.conciergeEmail ? (
-              <div className="grid grid-cols-2 gap-2">
-                {contacts.conciergePhone && (
-                  <a href={`tel:${contacts.conciergePhone.replaceAll(" ", "")}`} className="btn btn-primary">
-                    <Icon name="phone" />
-                    {t("call")}
-                  </a>
-                )}
-                {contacts.conciergeEmail && (
-                  <a href={`mailto:${contacts.conciergeEmail}`} className="btn">
-                    {t("email")}
-                  </a>
-                )}
-              </div>
-            ) : (
-              <p className="text-sm text-muted">{t("missing")}</p>
-            )}
-          </div>
-        </section>
+        {/* Nothing filled in yet: no card at all, rather than a note meant for the concierge. */}
+        {(hasContact || hours) && (
+          <section className="card border border-base-300 bg-base-100 shadow-soft">
+            <div className="card-body gap-3">
+              <h2 className="font-semibold">{t("concierge")}</h2>
+              {hours && <p className="text-sm text-muted">{hours}</p>}
+              {hasContact && (
+                <div className="grid grid-cols-2 gap-2">
+                  {contacts.conciergePhone.trim() && (
+                    <a href={`tel:${contacts.conciergePhone.replaceAll(" ", "")}`} className="btn btn-primary">
+                      <Icon name="phone" />
+                      {t("call")}
+                    </a>
+                  )}
+                  {contacts.conciergeEmail.trim() && (
+                    <a href={`mailto:${contacts.conciergeEmail}`} className="btn">
+                      {t("email")}
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         <section className="flex flex-col gap-3">
           <SectionTitle>{t("emergencies")}</SectionTitle>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ClientMessages } from "@/i18n/client-messages";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -26,7 +27,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={locale} data-theme="guestadam">
       <body className="min-h-dvh bg-base-200 font-sans text-base-content antialiased">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        {/* Shared texts only: the guest and admin layouts add their own (see `ClientMessages`). */}
+        <ClientMessages namespaces={["app", "common"]}>{children}</ClientMessages>
       </body>
     </html>
   );

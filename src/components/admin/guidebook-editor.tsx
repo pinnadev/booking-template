@@ -504,6 +504,11 @@ export function GuidebookEditor({
                   onChange={(event) => edit({ contacts: { ...book.contacts, conciergeEmail: event.target.value } })}
                 />
               </div>
+              {!book.contacts.conciergePhone.trim() && !book.contacts.conciergeEmail.trim() && (
+                <p role="note" className="alert alert-warning alert-soft text-sm">
+                  {t("contactsMissing")}
+                </p>
+              )}
               <LocalizedField
                 label={t("openingHours")}
                 value={book.contacts.openingHours}

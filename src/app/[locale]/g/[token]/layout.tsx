@@ -1,3 +1,4 @@
+import { ClientMessages } from "@/i18n/client-messages";
 import { GuestProvider } from "@/components/guest/guest-context";
 import { GuestShell } from "@/components/guest/guest-shell";
 import { pageParams } from "@/i18n/page";
@@ -14,10 +15,12 @@ export default async function GuestLayout({ children, params }: LayoutProps<"/[l
   ]);
 
   return (
-    <GuestProvider token={token}>
-      <GuestShell basePath={`/g/${token}`} propertyName={view.property.name} assistantHistory={assistantHistory}>
-        {children}
-      </GuestShell>
-    </GuestProvider>
+    <ClientMessages namespaces={["app", "common", "guest"]}>
+      <GuestProvider token={token}>
+        <GuestShell basePath={`/g/${token}`} propertyName={view.property.name} assistantHistory={assistantHistory}>
+          {children}
+        </GuestShell>
+      </GuestProvider>
+    </ClientMessages>
   );
 }

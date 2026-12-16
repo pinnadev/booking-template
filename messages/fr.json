@@ -211,7 +211,6 @@
       "concierge": "Conciergerie Guest Adam",
       "call": "Appeler",
       "email": "E-mail",
-      "missing": "Coordonnées à renseigner dans le back-office.",
       "emergencies": "Urgences",
       "numbers": {
         "europeanEmergency": "Numéro d’urgence européen",
@@ -658,7 +657,8 @@
       "equipmentHint": "Une photo de l’appareil aide beaucoup à le reconnaître.",
       "equipmentPhoto": "Photo de l’équipement",
       "placesHint": "Cliquez sur une adresse pour la modifier.",
-      "placePhoto": "Photo de l’adresse"
+      "placePhoto": "Photo de l’adresse",
+      "contactsMissing": "Sans téléphone ni e-mail, le voyageur n’a aucun moyen de joindre la conciergerie depuis le livret : le bouton « Appeler » n’apparaît pas."
     },
     "extras": {
       "new": "Nouvel extra",

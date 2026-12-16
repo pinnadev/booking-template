@@ -44,10 +44,21 @@ export default async function ReservationPage({ params }: PageProps<"/[locale]/a
   const link = guestLink(reservation);
   const cancelled = reservation.status === "cancelled";
 
+  // A planned step is done once its time has passed, or once the guest confirmed it earlier
+  // (early check-in, early departure). The demo clock (`?at=`) applies here too.
+  const current = await now();
   const timeline = [
-    { label: t("timeline.arrival"), at: reservation.arrivalAt, done: true },
+    {
+      label: t("timeline.arrival"),
+      at: reservation.arrivalAt,
+      done: reservation.arrivalAt <= current || Boolean(reservation.checkedInAt),
+    },
     { label: t("timeline.checkedIn"), at: reservation.checkedInAt, done: Boolean(reservation.checkedInAt) },
-    { label: t("timeline.departure"), at: reservation.departureAt, done: true },
+    {
+      label: t("timeline.departure"),
+      at: reservation.departureAt,
+      done: reservation.departureAt <= current || Boolean(reservation.checkedOutAt),
+    },
     { label: t("timeline.checkedOut"), at: reservation.checkedOutAt, done: Boolean(reservation.checkedOutAt) },
   ];
 

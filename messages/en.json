@@ -211,7 +211,6 @@
       "concierge": "Guest Adam concierge",
       "call": "Call",
       "email": "Email",
-      "missing": "Contact details to be filled in the back-office.",
       "emergencies": "Emergencies",
       "numbers": {
         "europeanEmergency": "European emergency number",
@@ -658,7 +657,8 @@
       "equipmentHint": "A photo of the appliance makes it much easier to recognise.",
       "equipmentPhoto": "Photo of the appliance",
       "placesHint": "Click a place to edit it.",
-      "placePhoto": "Photo of the place"
+      "placePhoto": "Photo of the place",
+      "contactsMissing": "Without a phone or an email, the guest has no way to reach the concierge from the guidebook: the Call button does not show."
     },
     "extras": {
       "new": "New extra",
