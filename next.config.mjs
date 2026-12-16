@@ -1,5 +1,11 @@
-import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+
+/*
+ * Plain JavaScript on purpose: on a server where Next.js falls back to its WebAssembly
+ * compiler (older Linux, see README › Déploiement), a `next.config.ts` cannot be compiled
+ * and the build stops before it starts. Tailwind runs through PostCSS (postcss.config.mjs),
+ * so the CSS builds the same with Turbopack and webpack.
+ */
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -18,7 +24,8 @@ const securityHeaders = [
 /** Personal pages: a guest link or the back-office must never end up in a search engine. */
 const privatePageHeaders = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   poweredByHeader: false,
   async headers() {
     return [
@@ -36,14 +43,6 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@libsql/client"],
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
-  },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
   },
 };
 
