@@ -173,7 +173,7 @@ Remplir `OPENAI_API_KEY` et `OPENAI_MODEL` (le nom d’un modèle disponible sur
 
 ## Ce qui manque, et pourquoi
 
-- **Alerte en temps réel à chaque commande** : la liste « À livrer » se met à jour au chargement. Prévu : un e-mail au prestataire et à la conciergerie depuis le webhook Stripe, puis un rafraîchissement en direct.
+- **Alerte par e-mail à chaque commande** : le back-office ouvert alerte déjà à chaque commande payée (notification, compteur sur « Commandes », données rafraîchies ; interrogation toutes les 20 s tant que l’onglet est visible). Prévu : un e-mail au prestataire et à la conciergerie depuis le webhook Stripe, pour être prévenu back-office fermé.
 - **Photos de démo** : aucune dans les données de démo (il faut celles du vrai logement) ; elles s’ajoutent depuis le back-office.
 - **Réponses de l’assistant en streaming** : la réponse arrive en une fois ; le streaming est un changement local à `api/chat` et `ask-button.tsx`.
 - **Tests de bout en bout** : les règles métier sont testées unitairement ; les parcours admin (réservation, livret, extras) et voyageur (arrivée, panier, départ) ont été vérifiés à la main dans le navigateur mais ne sont pas encore automatisés.

@@ -803,6 +803,12 @@
       },
       "reservationTitle": "Questions à l’assistant",
       "reservationEmpty": "Le voyageur n’a encore rien demandé à l’assistant."
+    },
+    "orderAlert": {
+      "title": "Nouvelle commande n° {number}",
+      "open": "Voir les commandes",
+      "dismiss": "Fermer",
+      "toDeliver": "{count, plural, one {# commande à livrer} other {# commandes à livrer}}"
     }
   }
 }

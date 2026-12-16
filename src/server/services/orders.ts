@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, inArray, max, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNotNull, max, sql } from "drizzle-orm";
 import { DomainError } from "@/domain/errors";
 import { orderLineInputSchema, quoteLine, type OrderLineInput } from "@/domain/extras";
 import { localize, type Locale } from "@/domain/localized";
@@ -199,4 +199,26 @@ export async function getSalesStats() {
     .groupBy(orderLines.extraId)
     .orderBy(desc(sql`sum(${orderLines.totalCents})`));
   return { ...totals, topExtras };
+}
+
+/**
+ * What the back-office polls to raise an alert: how many orders wait for delivery,
+ * and the last order paid (its number tells the browser whether it is new).
+ */
+export async function getOrderFeed() {
+  const [toDeliver, latest] = await Promise.all([
+    countOrders("paid"),
+    db().query.orders.findFirst({
+      where: isNotNull(orders.paidAt),
+      orderBy: desc(orders.paidAt),
+      columns: { id: true, number: true, totalCents: true, paidAt: true },
+      with: { reservation: { columns: { guestName: true } } },
+    }),
+  ]);
+  return {
+    toDeliver: Number(toDeliver),
+    latest: latest
+      ? { id: latest.id, number: latest.number, totalCents: latest.totalCents, guestName: latest.reservation.guestName }
+      : null,
+  };
 }

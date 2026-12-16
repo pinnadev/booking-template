@@ -223,6 +223,24 @@ type Order {
   totalCents: Int!
 }
 
+type OrderAlert {
+  guestName: String!
+  id: ID!
+  number: Int!
+  totalCents: Int!
+}
+
+"""Polled by the back-office to alert on each new order."""
+type OrderFeed {
+  """
+  The last order paid. A higher number than the last one seen is a new order.
+  """
+  latest: OrderAlert
+
+  """Paid orders not delivered yet."""
+  toDeliver: Int!
+}
+
 input OrderItemInput {
   optionId: String!
   quantity: Int!
@@ -311,6 +329,7 @@ type Query {
   The guidebook of one reservation, filtered by the business rules. The token comes from the guest link.
   """
   guestView(token: String!): GuestView!
+  orderFeed: OrderFeed!
   orders(status: OrderStatusFilter! = paid): [Order!]!
   reservations(filter: ReservationFilter! = upcoming): [AdminReservation!]!
   salesStats: SalesStats!

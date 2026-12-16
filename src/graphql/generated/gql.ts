@@ -21,6 +21,7 @@ type Documents = {
     "\n  mutation UpdateGuidebook($propertyId: ID!, $guidebook: JSON!) {\n    updateGuidebook(propertyId: $propertyId, guidebook: $guidebook)\n  }\n": typeof types.UpdateGuidebookDocument,
     "\n  mutation MarkOrderDelivered($orderId: ID!) {\n    markOrderDelivered(orderId: $orderId) {\n      id\n      status\n    }\n  }\n": typeof types.MarkOrderDeliveredDocument,
     "\n  mutation CancelOrder($orderId: ID!) {\n    cancelOrder(orderId: $orderId) {\n      id\n      status\n    }\n  }\n": typeof types.CancelOrderDocument,
+    "\n  query OrderFeed {\n    orderFeed {\n      toDeliver\n      latest {\n        id\n        number\n        totalCents\n        guestName\n      }\n    }\n  }\n": typeof types.OrderFeedDocument,
     "\n  mutation CreateProperty($input: PropertyInput!) {\n    createProperty(input: $input) {\n      id\n    }\n  }\n": typeof types.CreatePropertyDocument,
     "\n  mutation UpdateProperty($id: ID!, $input: PropertyInput!) {\n    updateProperty(id: $id, input: $input) {\n      id\n    }\n  }\n": typeof types.UpdatePropertyDocument,
     "\n  mutation CreateProvider($input: ProviderInput!) {\n    createProvider(input: $input) {\n      id\n    }\n  }\n": typeof types.CreateProviderDocument,
@@ -44,6 +45,7 @@ const documents: Documents = {
     "\n  mutation UpdateGuidebook($propertyId: ID!, $guidebook: JSON!) {\n    updateGuidebook(propertyId: $propertyId, guidebook: $guidebook)\n  }\n": types.UpdateGuidebookDocument,
     "\n  mutation MarkOrderDelivered($orderId: ID!) {\n    markOrderDelivered(orderId: $orderId) {\n      id\n      status\n    }\n  }\n": types.MarkOrderDeliveredDocument,
     "\n  mutation CancelOrder($orderId: ID!) {\n    cancelOrder(orderId: $orderId) {\n      id\n      status\n    }\n  }\n": types.CancelOrderDocument,
+    "\n  query OrderFeed {\n    orderFeed {\n      toDeliver\n      latest {\n        id\n        number\n        totalCents\n        guestName\n      }\n    }\n  }\n": types.OrderFeedDocument,
     "\n  mutation CreateProperty($input: PropertyInput!) {\n    createProperty(input: $input) {\n      id\n    }\n  }\n": types.CreatePropertyDocument,
     "\n  mutation UpdateProperty($id: ID!, $input: PropertyInput!) {\n    updateProperty(id: $id, input: $input) {\n      id\n    }\n  }\n": types.UpdatePropertyDocument,
     "\n  mutation CreateProvider($input: ProviderInput!) {\n    createProvider(input: $input) {\n      id\n    }\n  }\n": types.CreateProviderDocument,
@@ -85,6 +87,10 @@ export function graphql(source: "\n  mutation MarkOrderDelivered($orderId: ID!) 
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  mutation CancelOrder($orderId: ID!) {\n    cancelOrder(orderId: $orderId) {\n      id\n      status\n    }\n  }\n"): typeof import('./graphql').CancelOrderDocument;
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query OrderFeed {\n    orderFeed {\n      toDeliver\n      latest {\n        id\n        number\n        totalCents\n        guestName\n      }\n    }\n  }\n"): typeof import('./graphql').OrderFeedDocument;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

@@ -6,12 +6,14 @@ import { Icon, type IconName } from "@/components/ui/icon";
 import { FocusOnNavigate, SkipLink } from "@/components/ui/route-focus";
 import { ADMIN_DRAWER_ID, AdminDrawerToggle, AdminMenuButton } from "./admin-drawer-toggle";
 import { AdminNavLink } from "./admin-nav-link";
+import { OrderAlert, OrdersToDeliverBadge } from "./order-alert";
 
 interface NavItem {
   href: string;
   icon: IconName;
   label: string;
   exact?: boolean;
+  badge?: ReactNode;
 }
 
 /** Back-office layout: grouped side menu on a computer, a drawer opened from the top bar on a phone. */
@@ -23,7 +25,7 @@ export async function AdminShell({ userName, children }: { userName: string; chi
       items: [
         { href: "/admin", icon: "sun", label: t("dashboard"), exact: true },
         { href: "/admin/reservations", icon: "key", label: t("reservations") },
-        { href: "/admin/orders", icon: "inbox", label: t("orders") },
+        { href: "/admin/orders", icon: "inbox", label: t("orders"), badge: <OrdersToDeliverBadge /> },
         { href: "/admin/questions", icon: "chat", label: t("questions") },
       ],
     },
@@ -50,6 +52,7 @@ export async function AdminShell({ userName, children }: { userName: string; chi
         <main id="main" className="mx-auto w-full max-w-6xl p-4 lg:p-8">
           <FocusOnNavigate />
           {children}
+          <OrderAlert />
         </main>
       </div>
       <div className="drawer-side z-30">
@@ -72,6 +75,7 @@ export async function AdminShell({ userName, children }: { userName: string; chi
                     <AdminNavLink href={item.href} exact={item.exact}>
                       <Icon name={item.icon} />
                       {item.label}
+                      {item.badge}
                     </AdminNavLink>
                   </li>
                 ))}

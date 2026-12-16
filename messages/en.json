@@ -803,6 +803,12 @@
       },
       "reservationTitle": "Assistant questions",
       "reservationEmpty": "The guest has not asked the assistant anything yet."
+    },
+    "orderAlert": {
+      "title": "New order #{number}",
+      "open": "See orders",
+      "dismiss": "Dismiss",
+      "toDeliver": "{count, plural, one {# order to deliver} other {# orders to deliver}}"
     }
   }
 }

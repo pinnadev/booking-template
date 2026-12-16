@@ -165,6 +165,11 @@ export type CancelOrderMutationVariables = Exact<{
 
 export type CancelOrderMutation = { cancelOrder: { id: string, status: OrderStatus } };
 
+export type OrderFeedQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type OrderFeedQuery = { orderFeed: { toDeliver: number, latest: { id: string, number: number, totalCents: number, guestName: string } | null } };
+
 export type CreatePropertyMutationVariables = Exact<{
   input: PropertyInput;
 }>;
@@ -338,6 +343,19 @@ export const CancelOrderDocument = new TypedDocumentString(`
   }
 }
     `) as unknown as TypedDocumentString<CancelOrderMutation, CancelOrderMutationVariables>;
+export const OrderFeedDocument = new TypedDocumentString(`
+    query OrderFeed {
+  orderFeed {
+    toDeliver
+    latest {
+      id
+      number
+      totalCents
+      guestName
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<OrderFeedQuery, OrderFeedQueryVariables>;
 export const CreatePropertyDocument = new TypedDocumentString(`
     mutation CreateProperty($input: PropertyInput!) {
   createProperty(input: $input) {

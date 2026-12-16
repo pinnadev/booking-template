@@ -1,6 +1,7 @@
 import {
   ADMIN_ORDER_FILTERS,
   cancelOrder,
+  getOrderFeed,
   getSalesStats,
   listOrders,
   markOrderDelivered,
@@ -32,7 +33,38 @@ export function defineOrderTypes(builder: Builder, { LocalizedRef, OrderRef }: C
     }),
   });
 
+  const OrderAlertRef = builder
+    .objectRef<{ id: string; number: number; totalCents: number; guestName: string }>("OrderAlert")
+    .implement({
+      fields: (t) => ({
+        id: t.exposeID("id"),
+        number: t.exposeInt("number"),
+        totalCents: t.exposeInt("totalCents"),
+        guestName: t.exposeString("guestName"),
+      }),
+    });
+
+  const OrderFeedRef = builder.objectRef<Awaited<ReturnType<typeof getOrderFeed>>>("OrderFeed").implement({
+    description: "Polled by the back-office to alert on each new order.",
+    fields: (t) => ({
+      toDeliver: t.exposeInt("toDeliver", { description: "Paid orders not delivered yet." }),
+      latest: t.field({
+        type: OrderAlertRef,
+        nullable: true,
+        description: "The last order paid. A higher number than the last one seen is a new order.",
+        resolve: (feed) => feed.latest,
+      }),
+    }),
+  });
+
   builder.queryFields((t) => ({
+    orderFeed: t.field({
+      type: OrderFeedRef,
+      resolve: (_, __, context) => {
+        requireAdmin(context);
+        return getOrderFeed();
+      },
+    }),
     orders: t.field({
       type: [OrderRef],
       args: { status: t.arg({ type: OrderStatusFilter, defaultValue: "paid", required: true }) },
