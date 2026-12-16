@@ -34,16 +34,16 @@ Le mot de passe vient de `ADMIN_PASSWORD`, sinon il est demandé (10 caractères
 
 ### Voir chaque moment du séjour
 
-Avec `ENABLE_TIME_TRAVEL=true`, le paramètre `?at=` règle l’horloge (gardée dans un cookie) :
+Avec `ENABLE_TIME_TRAVEL=true`, le paramètre `?at=` règle l’horloge, en heure de Paris (gardée dans un cookie ; une date seule vaut midi) :
 
-| Moment                  | URL                                       |
-| ----------------------- | ----------------------------------------- |
-| Veille de l’arrivée     | `…/fr/g/<lien>?at=2027-01-07T10:00+01:00` |
-| Jour d’arrivée          | `…?at=2027-01-08T15:00+01:00`             |
-| Veille du départ        | `…?at=2027-01-09T10:00+01:00`             |
-| Jour du départ          | `…?at=2027-01-10T08:00+01:00`             |
-| Séjour terminé          | `…?at=2027-01-11T10:00+01:00`             |
-| Retour à l’heure réelle | `…?at=now`                                |
+| Moment                  | URL                                 |
+| ----------------------- | ----------------------------------- |
+| Veille de l’arrivée     | `…/fr/g/<lien>?at=2027-01-07T10:00` |
+| Jour d’arrivée          | `…?at=2027-01-08T15:00`             |
+| Veille du départ        | `…?at=2027-01-09T10:00`             |
+| Jour du départ          | `…?at=2027-01-10T08:00`             |
+| Séjour terminé          | `…?at=2027-01-11T10:00`             |
+| Retour à l’heure réelle | `…?at=now`                          |
 
 À laisser à `false` en production.
 
